@@ -16,8 +16,12 @@ interface Project {
   description: string;
   tags: string[];
   link: string;
+  logoUrl?: string;
   metrics?: string[];
   videos?: Video[];
+  featured?: boolean;
+  role?: string;
+  highlights?: string[];
 }
 
 const PortfolioComponent: FC = () => {
@@ -27,6 +31,26 @@ const PortfolioComponent: FC = () => {
   const [selectedVideo, setSelectedVideo] = useState<{ url: string; title: string } | null>(null);
 
   const projects: Project[] = [
+    {
+      title: t('portfolio.projects.spy2money.title'),
+      description: t('portfolio.projects.spy2money.description'),
+      tags: ['Trading Analytics', 'Redis', 'ClickHouse', 'Grafana', 'ETL', 'Data Engineering'],
+      link: 'https://spy2money.com/platform',
+      logoUrl: 'https://v4.spy2money.com/public/build/img/logo-s2m-2.png',
+      featured: true,
+      role: t('portfolio.projects.spy2money.role'),
+      metrics: [
+        '50+ источников данных',
+        '6M+ строк в день',
+        'DragonFlyDB как fast storage',
+        'ClickHouse для аналитики'
+      ],
+      highlights: [
+        t('portfolio.projects.spy2money.highlights.architecture'),
+        t('portfolio.projects.spy2money.highlights.pipeline'),
+        t('portfolio.projects.spy2money.highlights.grafana')
+      ]
+    },
     {
       title: t('portfolio.projects.aida.title'),
       description: t('portfolio.projects.aida.description'),
@@ -94,30 +118,87 @@ const PortfolioComponent: FC = () => {
             key={project.title}
             style={{ animationDelay: `${index * 100}ms` }}
             className={cn(
-              "group relative rounded-lg transition-all duration-300",
+              "group relative rounded-2xl transition-all duration-300",
               "opacity-0 animate-[fadeInUp_0.4s_ease-out_forwards]",
+              project.featured ? "lg:col-span-2 xl:col-span-2" : "",
               isDark 
-                ? "bg-[#0B1120]/90 border border-cyan-500/20 hover:border-cyan-500/40" 
-                : "bg-white/80 border border-slate-200 hover:border-indigo-300"
+                ? "bg-[#0B1120]/90 border border-cyan-500/20 hover:border-cyan-500/40 shadow-[0_0_40px_rgba(34,211,238,0.08)]" 
+                : "bg-white/90 border border-slate-200 hover:border-indigo-300 shadow-[0_16px_50px_rgba(15,23,42,0.08)]"
             )}
           >
+            {project.featured && (
+              <div className={cn(
+                "absolute inset-x-0 top-0 h-1 rounded-t-2xl",
+                isDark ? "bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500" : "bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400"
+              )} />
+            )}
             <div className="p-6">
-              <h3 className={cn(
-                "text-xl font-bold mb-3",
-                isDark ? "text-cyan-400" : "text-indigo-600"
-              )}>
-                {project.title}
-              </h3>
+              <div className="flex flex-col gap-4 mb-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {project.logoUrl && (
+                      <div className={cn(
+                        "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl p-2 overflow-hidden",
+                        isDark ? "bg-white/5 border border-cyan-500/20" : "bg-white border border-slate-200"
+                      )}>
+                        <img
+                          src={project.logoUrl}
+                          alt={`${project.title} logo`}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
 
-              <p className={cn(
-                "mb-4",
-                isDark ? "text-cyan-100/70" : "text-zinc-600"
-              )}>
-                {project.description}
-              </p>
+                    <div className="min-w-0">
+                      <h3 className={cn(
+                        "text-xl font-bold",
+                        isDark ? "text-cyan-400" : "text-indigo-600"
+                      )}>
+                        {project.title}
+                      </h3>
+                      {project.role && (
+                        <p className={cn(
+                          "mt-1 text-sm font-medium",
+                          isDark ? "text-cyan-100/70" : "text-zinc-500"
+                        )}>
+                          {project.role}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {project.featured && (
+                    <span className={cn(
+                      "inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]",
+                      isDark ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" : "bg-indigo-50 text-indigo-600 border border-indigo-200"
+                    )}>
+                      {t('portfolio.projects.spy2money.featuredBadge')}
+                    </span>
+                  )}
+                </div>
+
+                {project.featured && (
+                  <div className={cn(
+                    "rounded-xl px-4 py-3 text-sm",
+                    isDark ? "bg-cyan-500/5 text-cyan-100/70 border border-cyan-500/10" : "bg-slate-50 text-zinc-600 border border-slate-200"
+                  )}>
+                    {project.description}
+                  </div>
+                )}
+              </div>
+
+              {!project.featured && (
+                <p className={cn(
+                  "mb-4",
+                  isDark ? "text-cyan-100/70" : "text-zinc-600"
+                )}>
+                  {project.description}
+                </p>
+              )}
 
               {project.metrics && (
-                <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                   {project.metrics.map((metric, idx) => (
                     <div
                       key={idx}
@@ -140,6 +221,26 @@ const PortfolioComponent: FC = () => {
                       )}>
                         {metric.split(' ').slice(1).join(' ')}
                       </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {project.highlights && (
+                <div className="mb-4 space-y-2">
+                  {project.highlights.map((highlight, idx) => (
+                    <div
+                      key={idx}
+                      className={cn(
+                        "flex items-start gap-2 rounded-lg px-3 py-2 text-sm",
+                        isDark ? "bg-cyan-500/5 text-cyan-100/75" : "bg-slate-50 text-zinc-600"
+                      )}
+                    >
+                      <span className={cn(
+                        "mt-1 h-1.5 w-1.5 rounded-full shrink-0",
+                        isDark ? "bg-cyan-400" : "bg-indigo-500"
+                      )} />
+                      <span>{highlight}</span>
                     </div>
                   ))}
                 </div>
@@ -184,19 +285,30 @@ const PortfolioComponent: FC = () => {
                 ))}
               </div>
 
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  "inline-flex items-center text-sm font-medium transition-colors",
-                  isDark 
-                    ? "text-cyan-400 hover:text-cyan-300" 
-                    : "text-indigo-600 hover:text-indigo-500"
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "inline-flex items-center text-sm font-medium transition-colors",
+                    isDark 
+                      ? "text-cyan-400 hover:text-cyan-300" 
+                      : "text-indigo-600 hover:text-indigo-500"
+                  )}
+                >
+                  {t('portfolio.readMore')} →
+                </a>
+
+                {project.featured && (
+                  <span className={cn(
+                    "text-xs",
+                    isDark ? "text-cyan-100/50" : "text-zinc-500"
+                  )}>
+                    Live production platform
+                  </span>
                 )}
-              >
-                {t('portfolio.readMore')} →
-              </a>
+              </div>
             </div>
           </motion.div>
         ))}

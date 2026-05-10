@@ -43,9 +43,55 @@
       "subtitle": "Production-grade skills in building scalable, reliable systems"
     }
   },
+  "highlights": {
+    "title": "Top Achievements",
+    "subtitle": "The most impactful improvements I delivered across performance, architecture, and system reliability.",
+    "items": {
+      "spy2money": {
+        "badge": "Trading",
+        "title": "Spy2Money: high-load parsers",
+        "description": "Built the architecture for parsing 50+ trading data sources with large-scale browser-based collection and database writes.",
+        "metric": "50+ sources"
+      },
+      "aida": {
+        "badge": "AI/ML",
+        "title": "AIDA: a financial ChatGPT-style bot",
+        "description": "Built a financial ML bot that strongly emulated human behavior, converted users very effectively, and delivered close to $100K/month in commercial revenue through financial aggregator partnerships and AdSense.",
+        "metric": "$100K/mo"
+      },
+      "grafana": {
+        "badge": "Observability",
+        "title": "Production analytics with Grafana",
+        "description": "Built the production solution around Grafana so monitoring and metrics visualization became part of the architecture.",
+        "metric": "Grafana"
+      }
+    }
+  },
   "expertise": {
     "title": "Technical Expertise",
     "subtitle": "Deep expertise in programming languages, frameworks, and engineering practices",
+    "priority": {
+      "parsing": {
+        "name": "Data parsing",
+        "description": "Designing and maintaining high-load parsers for collecting and writing trading data from dozens of sources."
+      },
+      "browser_emulation": {
+        "name": "Browser emulation",
+        "description": "Working with browsers and behavior emulation to stabilize complex data collection and automation scenarios."
+      },
+      "mobile_emulation": {
+        "name": "Mobile emulation",
+        "description": "Emulating mobile scenarios to validate and reproduce system behavior across devices and form factors."
+      },
+      "code_quality": {
+        "name": "Code quality",
+        "description": "Code review, architecture control, and continuous quality improvements in teams with a strong production focus."
+      },
+      "testing": {
+        "name": "Testing",
+        "description": "Unit, integration, and E2E testing to verify complex business logic and AI/ML systems."
+      }
+    },
     "categories": {
       "languages": {
         "title": "Programming Languages",
@@ -467,7 +513,7 @@
     }
   },
   "portfolio": {
-    "title": "Portfolio",
+    "title": "My Projects",
     "description": "Selected AI and backend projects focused on production impact, scale, code quality, and engineering reliability",
     "readMore": "Learn More",
     "projects": {
@@ -498,7 +544,18 @@
       "analytics": {
         "title": "Smart Analytics Platform",
         "description": "ML-powered analytics and forecasting platform for time-series scenarios, real-time anomalies, and data-driven decision-making."
+      },
+      "spy2money": {
+        "title": "Spy2Money",
+        "description": "A trading analytics platform where I own the system architecture: parsing more than 50 sources, aggregating over 6 million rows per day across databases, using DragonFlyDB as a fast database layer, ClickHouse for analytics, and a production solution built on Grafana.",
+        "role": "System architect and data/platform engineer",
+        "featuredBadge": "Key project",
+        "highlights": {
+          "architecture": "Designed the data processing and aggregation architecture for high load.",
+          "pipeline": "Built a pipeline for parsing 50+ sources and loading them into databases.",
+          "grafana": "Production operations and metric visualization are built on Grafana."
+        }
       }
     }
   }
-} 
+}
