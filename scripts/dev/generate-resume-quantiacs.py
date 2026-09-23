@@ -15,7 +15,7 @@ STYLES = {
     "headline": ParagraphStyle("headline", fontName="Helvetica-Bold", fontSize=11, leading=15, textColor=ACCENT, spaceAfter=9),
     "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=9, leading=13, textColor=INK, spaceAfter=12),
     "section": ParagraphStyle("section", fontName="Helvetica-Bold", fontSize=12, leading=16, textColor=ACCENT, spaceBefore=9, spaceAfter=5, keepWithNext=True),
-    "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.5, leading=13, textColor=INK, spaceAfter=4),
+    "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.5, leading=12.5, textColor=INK, spaceAfter=4),
     "note": ParagraphStyle("note", fontName="Helvetica", fontSize=8, leading=11, textColor=colors.HexColor("#55616c"), spaceAfter=5),
 }
 
@@ -33,9 +33,9 @@ CONTENT = [
     ("note", "Source: Google Search Console, Web search, 25 Aug-21 Sep 2026; checked 23 Sep 2026. Current daily clicks are rounded (latest 24-hour view: 18). The 1,000+ daily visitor figure is a scaling ambition, not a current result."),
     ("section", "Relevant experience"),
     ("body", "<b>Quantitative research &amp; Quantiacs participation | Current</b><br/>Research systematic trading strategies and participate in Quantiacs, bringing direct insight into the audience, contest discovery and participant activation."),
+    ("body", "<b>AIDA chatbot / AISales | CTO &amp; Team Lead | 2017-2022</b><br/>Led development and launch of a financial chatbot used by <b>over 1 million people</b> across VK, WhatsApp and Telegram. Managed 15+ developers; built conversational journeys matching users with credit and loan offers, supporting customer engagement and conversion at scale."),
     ("body", "<b>Chatbots &amp; targeted audience acquisition</b><br/>Build chatbot-assisted workflows to identify relevant people and attract them through LinkedIn and other social networks. Connect audience discovery, personalized engagement and CRM follow-up to reach the right prospective users."),
     ("body", "<b>AI search visibility (GEO / AEO)</b><br/>Optimize sites for discovery and recommendations in ChatGPT and other AI systems. Quant Challenges has recorded 441 impressions in Google generative AI features over the selected three-month reporting window."),
-    ("body", "<b>AIDA Finance Bot / AISales | 2017-2022</b><br/>Led development of a customer-engagement platform serving 1M+ users, matching customers with financial offers through conversational interfaces."),
     ("body", "<b>Spy2Money | 2024-Present</b><br/>Developed a trading analytics platform with 20+ real-time widgets for 1,000+ subscribers, alongside quantitative research and backtesting tools."),
     ("body", "<b>AI agents, affiliate products &amp; media platforms</b><br/>Tech Lead Software Engineer at neira.sale (2024-2026): AI agents and workflow automation. Project work in 2026: Leads.su affiliate platform and support agents; SuperEgo AI media and learning workflows."),
     ("body", "<b>Earlier experience: AviHost &amp; CallProfit</b><br/>Co-founded AviHost (2007-2013), developing its website, SEO and advertising. As IT Director at CallProfit (2015-2017), delivered CRM automation and conversion reporting."),
