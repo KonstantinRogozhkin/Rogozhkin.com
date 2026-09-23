@@ -1,21 +1,23 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 export default function NotFoundPage() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen flex items-center justify-center bg-default">
       <div className="text-center space-y-4">
         <h1 className="text-4xl font-bold text-primary">404</h1>
         <h2 className="text-2xl font-semibold text-default-foreground">
-          Страница не найдена
+          {t('notFound.title')}
         </h2>
         <p className="text-default-foreground/60">
-          Возможно, она была удалена или перемещена
+          {t('notFound.description')}
         </p>
         <Link
           to="/"
           className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
         >
-          Вернуться на главную
+          {t('notFound.home')}
         </Link>
       </div>
     </div>

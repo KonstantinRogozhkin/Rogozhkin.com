@@ -258,79 +258,18 @@ export const Contact: FC = () => {
                   )}>
                     {t('contact.form.title')}
                   </h3>
-              <form className="space-y-6 relative">
-                <div className="space-y-4">
-                  <label className="block">
-                    <span className={cn(
-                      "text-sm font-medium",
-                      isDark ? "text-cyan-100" : "text-zinc-700"
-                    )}>{t('contact.form.name.label')}</span>
-                    <input 
-                      type="text"
-                      className={cn(
-                        "mt-1 block w-full rounded-lg px-4 py-2 bg-transparent",
-                        "transition-colors duration-200",
-                        isDark 
-                          ? "border border-cyan-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-cyan-100" 
-                          : "border border-indigo-200/50 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 text-zinc-700"
-                      )}
-                      placeholder={t('contact.form.name.placeholder')}
-                    />
-                  </label>
-
-                  <label className="block">
-                    <span className={cn(
-                      "text-sm font-medium",
-                      isDark ? "text-cyan-100" : "text-zinc-700"
-                    )}>{t('contact.form.email.label')}</span>
-                    <input 
-                      type="email"
-                      className={cn(
-                        "mt-1 block w-full rounded-lg px-4 py-2 bg-transparent",
-                        "transition-colors duration-200",
-                        isDark 
-                          ? "border border-cyan-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-cyan-100" 
-                          : "border border-indigo-200/50 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 text-zinc-700"
-                      )}
-                      placeholder={t('contact.form.email.placeholder')}
-                    />
-                  </label>
-
-                  <label className="block">
-                    <span className={cn(
-                      "text-sm font-medium",
-                      isDark ? "text-cyan-100" : "text-zinc-700"
-                    )}>{t('contact.form.message.label')}</span>
-                    <textarea 
-                      className={cn(
-                        "mt-1 block w-full rounded-lg px-4 py-2 bg-transparent",
-                        "transition-colors duration-200",
-                        isDark 
-                          ? "border border-cyan-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-cyan-100" 
-                          : "border border-indigo-200/50 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 text-zinc-700"
-                      )}
-                      rows={4}
-                      placeholder={t('contact.form.message.placeholder')}
-                    ></textarea>
-                  </label>
-                </div>
-
-                <motion.button 
-                  type="submit"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={cn(
-                    "w-full px-6 py-3 rounded-lg font-medium relative group overflow-hidden",
-                    "before:absolute before:inset-0 before:opacity-20 before:bg-gradient-to-r before:from-transparent before:via-white before:to-transparent before:translate-x-[-100%]",
-                    "hover:before:animate-[shimmer_1s_ease-in-out]",
-                    isDark 
-                      ? "bg-cyan-500 text-cyan-50 hover:bg-cyan-400 transition-colors" 
-                      : "bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
-                  )}
-                >
-                  {t('contact.form.submit')}
-                </motion.button>
-              </form>
+              <p className="mb-6">{t('contact.form.emailHint')}</p>
+              <a
+                href={`mailto:${t('contact.info.email.value')}`}
+                className={cn(
+                  "inline-block px-6 py-3 rounded-lg font-medium transition-colors",
+                  isDark
+                    ? "bg-cyan-500 text-black hover:bg-cyan-400"
+                    : "bg-indigo-600 text-white hover:bg-indigo-500"
+                )}
+              >
+                {t('contact.form.openEmail')}
+              </a>
             </div>
           </div>
         </div>

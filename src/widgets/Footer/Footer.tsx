@@ -5,11 +5,10 @@ import { useLocale } from '@/entities/locale';
 import { Container } from '@/shared/ui/layouts';
 
 const navItems = [
-  { href: '#experience', label: 'menu.experience' },
-  { href: '#portfolio', label: 'menu.portfolio' },
-  { href: '#services', label: 'menu.services' },
-  { href: '#blog', label: 'menu.blog' },
-  { href: '#contact', label: 'menu.contact' }
+  { href: '/#experience', label: 'menu.experience' },
+  { href: '/#portfolio', label: 'menu.portfolio' },
+  { href: '/#services', label: 'menu.services' },
+  { href: '/#contact', label: 'menu.contact' }
 ];
 
 const socialLinks = [
@@ -80,7 +79,7 @@ export const Footer: FC = () => {
           {/* Logo and Description */}
           <div className="space-y-6">
             <a
-              href="#hero"
+              href="/#hero"
               className={cn(
                 "text-xl font-bold relative inline-block transition-transform duration-200 hover:scale-105 font-cyber",
                 isDark 
@@ -102,6 +101,7 @@ export const Footer: FC = () => {
                   <a
                     key={link.href}
                     href={link.href}
+                    aria-label={t(link.label)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(

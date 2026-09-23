@@ -40,10 +40,10 @@ const PortfolioComponent: FC = () => {
       featured: true,
       role: t('portfolio.projects.spy2money.role'),
       metrics: [
-        '50+ источников данных',
-        '6M+ строк в день',
-        'DragonFlyDB как fast storage',
-        'ClickHouse для аналитики'
+        t('projectDetails.sources'),
+        t('projectDetails.rows'),
+        t('projectDetails.storage'),
+        t('projectDetails.analytics')
       ],
       highlights: [
         t('portfolio.projects.spy2money.highlights.architecture'),
@@ -57,18 +57,18 @@ const PortfolioComponent: FC = () => {
       tags: ['AI', 'NLP', 'Python', 'FastAPI', 'PostgreSQL', 'Dialogflow'],
       link: 'https://t.me/aida_finance_bot',
       metrics: [
-        '1M+ активных пользователей',
-        '$77K пиковый месячный доход',
+        t('projectDetails.users'),
+        t('projectDetails.peak'),
         '99.9% uptime',
-        '25-40% улучшение точности ML'
+        t('projectDetails.ml')
       ],
       videos: [
         {
-          title: 'Демо диалоговой системы #1',
+          title: t('projectDetails.demo1'),
           url: 'https://youtu.be/hVCfZOopJcY'
         },
         {
-          title: 'Демо диалоговой системы #2',
+          title: t('projectDetails.demo2'),
           url: 'https://youtu.be/PE-GaVYK0GM'
         }
       ]
@@ -286,7 +286,7 @@ const PortfolioComponent: FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <a
+                {project.link !== '#' && <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -298,14 +298,14 @@ const PortfolioComponent: FC = () => {
                   )}
                 >
                   {t('portfolio.readMore')} →
-                </a>
+                </a>}
 
                 {project.featured && (
                   <span className={cn(
                     "text-xs",
                     isDark ? "text-cyan-100/50" : "text-zinc-500"
                   )}>
-                    Live production platform
+                    {t('projectDetails.live')}
                   </span>
                 )}
               </div>

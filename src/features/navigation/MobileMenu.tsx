@@ -7,17 +7,19 @@ export const MobileMenu: FC = () => {
   const { isOpen, toggle } = useMobileMenuStore();
   const { t } = useLocale();
   const navItems = [
-    { href: '#hero', label: t('menu.home') },
-    { href: '#services', label: t('menu.services') },
-    { href: '#portfolio', label: t('menu.portfolio') },
-    { href: '#resume', label: t('menu.resume') },
-    { href: '#contact', label: t('menu.contact') },
+    { href: '/#hero', label: t('menu.home') },
+    { href: '/#services', label: t('menu.services') },
+    { href: '/#portfolio', label: t('menu.portfolio') },
+    { href: '/#resume', label: t('menu.resume') },
+    { href: '/#contact', label: t('menu.contact') },
   ];
 
   return (
     <>
       <button
         onClick={toggle}
+        aria-expanded={isOpen}
+        aria-controls="mobile-navigation"
         className="md:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors"
         aria-label={t(isOpen ? 'menu.toggle.close' : 'menu.toggle.open')}
       >
@@ -34,6 +36,7 @@ export const MobileMenu: FC = () => {
       </button>
 
       <div
+        hidden={!isOpen}
         className={`
           fixed inset-0 z-50 md:hidden
           ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}
@@ -50,6 +53,7 @@ export const MobileMenu: FC = () => {
         />
 
         <nav
+          id="mobile-navigation"
           className={`
             fixed right-0 top-0 bottom-0 w-3/4 max-w-sm
             bg-card/95 backdrop-blur-sm
@@ -59,7 +63,8 @@ export const MobileMenu: FC = () => {
           `}
         >
           <div className="p-6 space-y-8 bg-card">
-            <div className="flex justify-end">
+            <div className="flex justify-between">
+              <button onClick={toggle} className="p-2" aria-label={t('menu.toggle.close')}>×</button>
               <LocaleSwitcher />
             </div>
 
@@ -106,7 +111,7 @@ export const MobileMenu: FC = () => {
                 </a>
 
                 <a
-                  href="https://github.com/rogozhkin"
+                  href="https://github.com/KonstantinRogozhkin"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 p-2 text-sm bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"

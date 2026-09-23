@@ -166,6 +166,11 @@
           }
         ]
       }
+    },
+    "columns": {
+      "skill": "Skill",
+      "progress": "Progress",
+      "description": "Description"
     }
   },
   "thanks": {
@@ -300,7 +305,7 @@
       "linkedin": "LinkedIn"
     },
     "form": {
-      "title": "Contact Form",
+      "title": "Write to me",
       "name": {
         "label": "Name",
         "placeholder": "Your name"
@@ -313,7 +318,9 @@
         "label": "Message",
         "placeholder": "Your message..."
       },
-      "submit": "Send Message"
+      "submit": "Send Message",
+      "emailHint": "Open your email app to tell me about your project.",
+      "openEmail": "Write an email"
     }
   },
   "services": {
@@ -557,5 +564,47 @@
         }
       }
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page may have been moved or deleted.",
+    "home": "Back to home"
+  },
+  "projectDetails": {
+    "scale": "Scaled from 0 to 1M+ active users",
+    "revenue": "Reached peak revenue of $77K/month through AdSense",
+    "accuracy": "Improved ML model accuracy by 25–40%",
+    "uptime": "Maintained 99.9% production uptime",
+    "latency": "Reduced response time by 70% through database optimization",
+    "manual": "Automated sales to reduce manual work by 60%",
+    "inference": "Real-time inference with latency under 200ms",
+    "agents": "Launched multi-agent workflows",
+    "quality": "Production-grade quality for AI-generated code",
+    "conversion": "Increased conversion by 35% through analytics",
+    "cost": "Reduced operating costs by 40%",
+    "automation": "Automated 80% of routine processes",
+    "team": "Built a team of 5+ engineers",
+    "monthly": "$77K/mo",
+    "engineers": "5+ engineers",
+    "demo1": "Conversational system demo #1",
+    "demo2": "Conversational system demo #2",
+    "all": "All",
+    "platforms": "Platforms",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "demo": "Demo",
+    "sources": "50+ data sources",
+    "rows": "6M+ rows per day",
+    "storage": "DragonFlyDB fast storage",
+    "analytics": "ClickHouse analytics",
+    "users": "1M+ active users",
+    "peak": "$77K peak monthly revenue",
+    "ml": "25–40% improvement in ML accuracy",
+    "live": "Live production platform"
+  },
+  "theme": {
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme"
   }
 }

@@ -1,14 +1,16 @@
+import { useLocale } from '@/entities/locale';
 import { FC } from 'react';
 import { useTheme } from '@/entities/theme';
 
 export const ThemeToggle: FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLocale();
 
   return (
     <button
       onClick={toggleTheme}
       className="w-10 h-10 flex items-center justify-center rounded-lg bg-card hover:bg-primary/10 transition-colors"
-      aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+      aria-label={theme === 'dark' ? t('theme.light') : t('theme.dark')}
     >
       {theme === 'dark' ? (
         <svg

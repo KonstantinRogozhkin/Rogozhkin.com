@@ -158,9 +158,9 @@ const TechnicalExpertiseComponent: FC = () => {
                 "text-left text-xs uppercase tracking-[0.18em]",
                 isDark ? "text-cyan-100/50" : "text-zinc-500"
               )}>
-                <th className="px-6 py-4 font-semibold w-[26%]">Навык</th>
-                <th className="px-6 py-4 font-semibold w-[24%]">Прогресс</th>
-                <th className="px-6 py-4 font-semibold">Описание</th>
+                <th className="px-6 py-4 font-semibold w-[26%]">{t('expertise.columns.skill')}</th>
+                <th className="px-6 py-4 font-semibold w-[24%]">{t('expertise.columns.progress')}</th>
+                <th className="px-6 py-4 font-semibold">{t('expertise.columns.description')}</th>
               </tr>
             </thead>
             <tbody>

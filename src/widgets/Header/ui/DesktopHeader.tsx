@@ -19,11 +19,11 @@ export const DesktopHeader: FC<DesktopHeaderProps> = ({ isScrolled }) => {
   const isDark = theme === 'dark';
 
   const navItems = [
-    { href: '#hero', label: 'menu.home', icon: RiHome4Line },
-    { href: '#services', label: 'menu.services', icon: RiCustomerService2Line },
-    { href: '#portfolio', label: 'menu.portfolio', icon: RiBriefcase2Line },
-    { href: '#resume', label: 'menu.resume', icon: RiProfileLine },
-    { href: '#contact', label: 'menu.contact', icon: RiMailLine },
+    { href: '/#hero', label: 'menu.home', icon: RiHome4Line },
+    { href: '/#services', label: 'menu.services', icon: RiCustomerService2Line },
+    { href: '/#portfolio', label: 'menu.portfolio', icon: RiBriefcase2Line },
+    { href: '/#resume', label: 'menu.resume', icon: RiProfileLine },
+    { href: '/#contact', label: 'menu.contact', icon: RiMailLine },
   ];
 
   return (
@@ -43,7 +43,7 @@ export const DesktopHeader: FC<DesktopHeaderProps> = ({ isScrolled }) => {
         <div className="flex items-center justify-between h-full">
           {/* Logo */}
           <a
-            href="#hero"
+            href="/#hero"
             className={cn(
               "text-xl font-bold relative transition-transform duration-200 hover:scale-105 font-cyber",
               isDark 

@@ -189,7 +189,7 @@ export const Hero: FC = () => {
                 isDark ? "text-cyan-100" : "text-zinc-800"
               )}
             >
-              {t('hero.position')}
+              {t('hero.title')}
             </motion.p>
           </div>
 
@@ -258,4 +258,4 @@ export const Hero: FC = () => {
       </div>
     </Section>
   );
-}; 
+};

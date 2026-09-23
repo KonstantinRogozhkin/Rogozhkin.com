@@ -1,4 +1,4 @@
-import { FC, useState, useMemo, memo } from 'react';
+import { FC, useState, memo } from 'react';
 import { Section } from '@/shared/ui/layouts';
 import { VideoModal } from '@/shared/ui/VideoModal';
 import { useTheme } from '@/entities/theme';
@@ -36,22 +36,22 @@ const CasesComponent: FC = () => {
       challenge: t('cases.projects.aisales.challenge'),
       solution: t('cases.projects.aisales.solution'),
       results: [
-        'Масштабирование от 0 до 1M+ активных пользователей',
-        'Достижение пикового дохода $77K/месяц через AdSense',
-        'Улучшение точности ML моделей на 25-40%',
-        'Поддержание 99.9% uptime в production',
-        'Снижение response time на 70% через оптимизацию БД'
+        t('projectDetails.scale'),
+        t('projectDetails.revenue'),
+        t('projectDetails.accuracy'),
+        t('projectDetails.uptime'),
+        t('projectDetails.latency')
       ],
       technologies: ['Python 3.9+', 'FastAPI', 'PostgreSQL', 'Redis', 'AWS (EC2, S3, RDS)', 'Dialogflow', 'Docker', 'Nginx'],
       metrics: {
         users: '1M+',
-        revenue: '$77K/мес',
+        revenue: t('projectDetails.monthly'),
         uptime: '99.9%',
         accuracy: '+25-40%'
       },
       videos: [
-        { title: 'Демо диалоговой системы #1', url: 'https://youtu.be/hVCfZOopJcY' },
-        { title: 'Демо диалоговой системы #2', url: 'https://youtu.be/PE-GaVYK0GM' }
+        { title: t('projectDetails.demo1'), url: 'https://youtu.be/hVCfZOopJcY' },
+        { title: t('projectDetails.demo2'), url: 'https://youtu.be/PE-GaVYK0GM' }
       ]
     },
     {
@@ -62,10 +62,10 @@ const CasesComponent: FC = () => {
       challenge: t('cases.projects.neira.challenge'),
       solution: t('cases.projects.neira.solution'),
       results: [
-        'Автоматизация продаж с сокращением ручной работы на 60%',
-        'Real-time inference с latency <200ms',
-        'Успешный запуск multi-agent workflows',
-        'Production-grade качество AI-generated кода'
+        t('projectDetails.manual'),
+        t('projectDetails.inference'),
+        t('projectDetails.agents'),
+        t('projectDetails.quality')
       ],
       technologies: ['Python 3.11+', 'FastAPI', 'Corezoid', 'OpenAI API', 'LangChain', 'PostgreSQL', 'Docker', 'AWS'],
       metrics: {
@@ -83,25 +83,24 @@ const CasesComponent: FC = () => {
       challenge: t('cases.projects.callprofit.challenge'),
       solution: t('cases.projects.callprofit.solution'),
       results: [
-        'Увеличение конверсии на 35% через аналитику',
-        'Снижение операционных затрат на 40%',
-        'Автоматизация 80% рутинных процессов',
-        'Построение команды из 5+ инженеров'
+        t('projectDetails.conversion'),
+        t('projectDetails.cost'),
+        t('projectDetails.automation'),
+        t('projectDetails.team')
       ],
       technologies: ['Bitrix24', 'Oktell', 'PHP', 'MySQL', 'Google DataStudio', 'REST API'],
       metrics: {
         conversion: '+35%',
         costs: '-40%',
         automation: '80%',
-        team: '5+ инженеров'
+        team: t('projectDetails.engineers')
       }
     }
   ];
 
-  const filteredCases = useMemo(() => {
-    if (filterCategory === 'all') return cases;
-    return cases.filter(c => c.category === filterCategory);
-  }, [filterCategory]);
+  const filteredCases = filterCategory === 'all'
+    ? cases
+    : cases.filter(c => c.category === filterCategory);
 
   return (
     <Section
@@ -130,9 +129,9 @@ const CasesComponent: FC = () => {
         {/* Filters */}
         <div className="flex justify-center gap-2 flex-wrap">
           {[
-            { value: 'all' as const, label: 'Все', icon: '🎯' },
+            { value: 'all' as const, label: t('projectDetails.all'), icon: '🎯' },
             { value: 'ai' as const, label: 'AI & ML', icon: '🤖' },
-            { value: 'platform' as const, label: 'Платформы', icon: '⚡' },
+            { value: 'platform' as const, label: t('projectDetails.platforms'), icon: '⚡' },
             { value: 'crm' as const, label: 'CRM', icon: '📊' }
           ].map(filter => (
             <button
@@ -276,7 +275,7 @@ const CasesComponent: FC = () => {
                         "text-sm font-semibold mb-2 uppercase tracking-wide",
                         isDark ? "text-cyan-300" : "text-indigo-500"
                       )}>
-                        Задача
+                        {t('projectDetails.challenge')}
                       </h4>
                       <p className={cn(
                         "text-sm",
@@ -292,7 +291,7 @@ const CasesComponent: FC = () => {
                         "text-sm font-semibold mb-2 uppercase tracking-wide",
                         isDark ? "text-cyan-300" : "text-indigo-500"
                       )}>
-                        Решение
+                        {t('projectDetails.solution')}
                       </h4>
                       <p className={cn(
                         "text-sm",
@@ -308,7 +307,7 @@ const CasesComponent: FC = () => {
                         "text-sm font-semibold mb-3 uppercase tracking-wide",
                         isDark ? "text-cyan-300" : "text-indigo-500"
                       )}>
-                        Результаты
+                        {t('projectDetails.results')}
                       </h4>
                       <ul className="space-y-2">
                         {caseStudy.results.map((result, idx) => (
@@ -336,7 +335,7 @@ const CasesComponent: FC = () => {
                           "text-sm font-semibold mb-3 uppercase tracking-wide",
                           isDark ? "text-cyan-300" : "text-indigo-500"
                         )}>
-                          Демонстрация
+                          {t('projectDetails.demo')}
                         </h4>
                         <div className="flex flex-wrap gap-2">
                           {caseStudy.videos.map((video, videoIdx) => (
