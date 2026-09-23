@@ -4,7 +4,7 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "public" / "resume-quantiacs.pdf"
@@ -46,8 +46,18 @@ CONTENT = [
 
 
 def main():
-    story = [Paragraph(text, STYLES[style]) for style, text in CONTENT]
-    story.insert(3, Spacer(1, 3))
+    header = Table([[
+        [Paragraph(text, STYLES[style]) for style, text in CONTENT[:3]],
+        Image(str(ROOT / "public" / "main-photo.png"), width=75, height=75 * 1218 / 1176),
+    ]], colWidths=[418, 79], style=[
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ])
+    story = [header, Spacer(1, 12)]
+    story.extend(Paragraph(text, STYLES[style]) for style, text in CONTENT[3:])
     story.extend([
         PageBreak(),
         Paragraph("Quant Challenges: organic search evidence", STYLES["section"]),
