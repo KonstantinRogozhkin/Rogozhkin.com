@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export default function NotFoundPage() {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen flex items-center justify-center bg-default">
+    <div className="relative z-10 min-h-screen flex items-center justify-center bg-default">
       <div className="text-center space-y-4">
         <h1 className="text-4xl font-bold text-primary">404</h1>
         <h2 className="text-2xl font-semibold text-default-foreground">
@@ -15,7 +15,7 @@ export default function NotFoundPage() {
         </p>
         <Link
           to="/"
-          className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+          className="inline-block px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-500 transition-colors"
         >
           {t('notFound.home')}
         </Link>
