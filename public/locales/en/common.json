@@ -5,21 +5,22 @@
   },
   "menu": {
     "home": "Home",
-    "portfolio": "Portfolio",
+    "portfolio": "Products",
     "experience": "Experience",
     "contact": "Contact",
-    "services": "Services",
+    "services": "90-day plan",
     "blog": "Blog",
     "social": "Social Networks",
-    "resume": "Resume",
+    "resume": "Experience",
     "toggle": {
       "open": "Open menu",
       "close": "Close menu"
-    }
+    },
+    "results": "Results"
   },
   "brand": "ROGOZHKIN",
   "footer": {
-    "description": "Development of intelligent systems and AI solutions. Business process automation using machine learning.",
+    "description": "Growth, product development and audience acquisition. SEO portals, conversational products and practical experimentation.",
     "navigation": "Navigation",
     "contacts": "Contacts",
     "copyright": " Konstantin Rogozhkin. All rights reserved."
@@ -27,21 +28,26 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Konstantin Rogozhkin",
-    "title": "Software Engineer | AI/ML Specialist",
+    "title": "Growth Manager · Product Builder",
     "subtitle": "Building scalable, high-performance systems with focus on code quality and engineering excellence",
     "description": {
-      "experience": "15+ years helping businesses grow through automation and AI. Creator of more than 3 successful IT businesses.",
+      "experience": "15+ years in product development, entrepreneurship and automation. I combine SEO, conversational acquisition and hands-on engineering to turn growth ideas into working products and measurable experiments.",
       "goal": "My personal goal is to earn $1M per year using IT and AI technologies.",
-      "mission": "My mission is to free people from routine tasks and enable them to focus on creativity, strategy, and truly important work."
+      "mission": "I can research an audience, build a landing page or chatbot, connect analytics and iterate on the experience — with the technical depth to ship the changes myself."
     },
     "buttons": {
-      "contact": "Contact",
-      "portfolio": "Portfolio"
+      "contact": "Discuss a growth role",
+      "portfolio": "Portfolio",
+      "resume": "Growth CV · PDF (EN)",
+      "evidence": "See the evidence"
     },
     "expertise": {
       "title": "Deep Expertise",
       "subtitle": "Production-grade skills in building scalable, reliable systems"
-    }
+    },
+    "headline": "I build products. And the channels that bring people to them.",
+    "profileTitle": "Growth thinking. Builder execution.",
+    "availability": "Currently working. Open to discussing a Growth Manager role, collaboration format and availability."
   },
   "highlights": {
     "title": "Top Achievements",
@@ -243,18 +249,18 @@
     }
   },
   "resume": {
-    "subtitle": "15+ years building scalable, high-performance systems: Deep expertise in Python, AI/ML, code quality, debugging, and production reliability",
-    "downloadButton": "Download Resume",
+    "subtitle": "Product leadership and engineering experience behind my growth work.",
+    "downloadButton": "Download Growth Manager CV · PDF (EN)",
     "timeline": {
       "neira": {
         "period": "January 2024 - Present",
         "position": "Tech Team Lead / coFounder",
-        "description": "Leading engineering team with focus on code quality and engineering excellence. Conducting comprehensive code reviews, ensuring adherence to industry standards for efficiency, scalability, and reliability. Curating AI-generated code examples and validating team's code output. Implementing rigorous testing frameworks, performance profiling, and debugging workflows. Establishing best practices and mentoring engineers in production-grade development."
+        "description": "Leading a team building AI agents and automation products. My work combines product delivery, conversational workflows, integrations and turning business needs into usable tools."
       },
       "aisales": {
         "period": "August 2017 - February 2022",
         "position": "Tech Team Lead / coFounder",
-        "description": "Led engineering team building scalable AI financial assistant serving 1M+ users with 99.9% uptime. Conducted daily code reviews ensuring code quality standards and best practices. Implemented comprehensive testing frameworks (pytest, integration tests), performance monitoring, and debugging workflows. Mentored team in Python/FastAPI optimization achieving 70% latency reduction through profiling and code review feedback. Established code quality standards, security best practices, and containerization with Docker. Supervised NLP/ML pipeline development with rigorous evaluation metrics, improving accuracy by 25-40%.",
+        "description": "Led the development and launch of AIDA, a financial chatbot that interacted with more than one million people through VK, WhatsApp and Telegram. Managed a team of 15+ developers and connected conversational product experiences with relevant financial offers.",
         "demoVideos": {
           "label": "Conversational AI Demo",
           "links": [
@@ -284,8 +290,8 @@
     }
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Get in touch with me to discuss your project or collaboration",
+    "title": "Let’s discuss growth",
+    "subtitle": "Tell me about your audience, growth challenge and the role. I am currently working; let’s discuss scope and availability.",
     "info": {
       "title": "Contact Information",
       "email": {
@@ -319,109 +325,103 @@
         "placeholder": "Your message..."
       },
       "submit": "Send Message",
-      "emailHint": "Open your email app to tell me about your project.",
+      "emailHint": "Share the product, target audience and the problem you want this role to solve. The button opens your email app.",
       "openEmail": "Write an email"
     }
   },
   "services": {
-    "title": "How I Can Help You",
-    "subtitle": "Helping businesses automate processes and increase sales using artificial intelligence",
+    "title": "My first 90 days",
+    "subtitle": "A starting plan to align with your team, audience and baseline metrics — not a promise of a fixed growth rate.",
     "ai_development": {
-      "title": "AI Development",
-      "description": "Development of intelligent systems using the latest advances in AI/ML",
+      "title": "Days 1–30 · Find the bottleneck",
+      "description": "Understand users, the acquisition mix and the path to first value. Agree on the activation event and measurement.",
       "features": [
-        "GPT-based Chatbots",
-        "Automation Systems",
-        "ML Models for Business"
+        "Interview users and review feedback",
+        "Audit search demand and conversion paths",
+        "Set a baseline and prioritize hypotheses"
       ]
     },
     "consulting": {
-      "title": "Consulting",
-      "description": "Assistance in selecting and implementing optimal solutions for your business",
+      "title": "Days 31–60 · Run focused tests",
+      "description": "Launch a small set of experiments against the highest-impact opportunities. Build the assets and automation myself where useful.",
       "features": [
-        "Process Audit",
-        "Automation Strategy",
-        "Cost Optimization"
+        "Test content and landing pages",
+        "Improve one onboarding bottleneck",
+        "Pilot targeted outreach or partnerships"
       ]
     },
     "integration": {
-      "title": "Integration",
-      "description": "Integration of AI solutions with existing systems and processes",
+      "title": "Days 61–90 · Learn and scale",
+      "description": "Compare results with the baseline, stop weak tests and invest in channels that bring active, returning users.",
       "features": [
-        "CRM Systems",
-        "Messengers",
-        "API Integrations"
+        "Review conversion and retention",
+        "Document what worked and why",
+        "Build the next experiment backlog"
       ]
     }
   },
   "experience": {
-    "title": "Experience & Skills",
-    "subtitle": "Core strengths: production backend, Python, AI/ML, AI-generated code refinement, performance, and scalability",
+    "title": "How I contribute to growth",
+    "subtitle": "From finding the right audience to building the journey that helps them become active users.",
     "skills": {
       "entrepreneurship": {
-        "title": "Entrepreneurship",
-        "description": "Successful experience in creating and developing technology startups, from idea to profitable business.",
+        "title": "SEO & audience discovery",
+        "description": "Build useful portals and landing pages around real search intent. Quant Challenges is my working example.",
         "items": [
-          "Niche Search",
-          "Product Monetization",
-          "Dev Team Building",
-          "Scaling"
+          "Search intent",
+          "Content structure",
+          "SEO portals",
+          "Search Console"
         ]
       },
       "product_growth": {
-        "title": "Product Growth Hacking",
-        "description": "Deep expertise in product creation: from market research and hypothesis testing to launch and growth.",
+        "title": "Activation & conversion",
+        "description": "Map the steps from first visit to first useful action, identify friction and turn it into testable product changes.",
         "items": [
-          "Product Discovery",
-          "Customer Development",
-          "MVP",
-          "Product Market Fit",
-          "Growth Hacking"
+          "User journeys",
+          "Onboarding",
+          "Landing pages",
+          "Experiment design"
         ]
       },
       "ai": {
-        "title": "Artificial Intelligence",
-        "description": "Applied expertise in LLM, NLP, and ML systems, from prompt/workflow design to production integration, evaluation, and correction of model-generated output.",
+        "title": "Conversational acquisition",
+        "description": "Build chatbot-assisted workflows to find and engage relevant people on LinkedIn and other networks, with follow-up connected to CRM.",
         "items": [
-          "LLMs / GPT",
-          "ML",
-          "NLP",
-          "Code Evaluation",
-          "AI Agents"
+          "Audience selection",
+          "Chatbots",
+          "Relevant outreach",
+          "CRM follow-up"
         ]
       },
       "development": {
-        "title": "IT / AI Development",
-        "description": "Building backend systems and services with a focus on correctness, low latency, reliability, API design, and real-world production workloads.",
+        "title": "Build the experiment",
+        "description": "Ship the pages, integrations, bots and internal tools needed to test a growth idea, drawing on 15+ years of product engineering.",
         "items": [
-          "Python",
-          "TypeScript",
-          "FastAPI",
-          "Node.js",
-          "PostgreSQL",
-          "AWS"
+          "Web development",
+          "APIs",
+          "Automation",
+          "AI agents"
         ]
       },
       "research": {
-        "title": "Research",
-        "description": "Conducting deep market research, competitor analysis, and product hypothesis testing.",
+        "title": "Understand technical audiences",
+        "description": "As a quantitative researcher and Quantiacs participant under exploit, I understand the journey from discovering a platform to submitting a strategy.",
         "items": [
-          "Market Research",
-          "A/B Testing",
-          "User Research",
-          "Data Analysis",
-          "Competitive Analysis"
+          "User interviews",
+          "Competitor research",
+          "Quant finance",
+          "Product feedback"
         ]
       },
       "analytics": {
-        "title": "Analytics",
-        "description": "Data analysis, predictive modeling, and business process optimization.",
+        "title": "Measure what moves",
+        "description": "Connect channel performance with meaningful product actions. Use dashboards and conversion reporting to decide what to improve next.",
         "items": [
-          "Big Data",
-          "Data Science",
-          "BI",
-          "Analytics",
-          "Forecasting"
+          "Acquisition",
+          "Activation",
+          "Retention",
+          "Conversion reporting"
         ]
       }
     }
@@ -520,13 +520,13 @@
     }
   },
   "portfolio": {
-    "title": "My Projects",
-    "description": "Selected AI and backend projects focused on production impact, scale, code quality, and engineering reliability",
+    "title": "Products behind the experience",
+    "description": "SEO, conversational products and research tooling — built for real audiences.",
     "readMore": "Learn More",
     "projects": {
       "aida": {
         "title": "AIDA Finance Bot",
-        "description": "AI financial assistant with 1M+ users. Production backend in Python/FastAPI/PostgreSQL/AWS with NLP/ML for intent handling, forecasting, and high-volume interactions.",
+        "description": "Financial chatbot developed at AISales. I led the team and launch, helping people discover relevant financial offers through VK, WhatsApp and Telegram.",
         "metrics": [
           "1M+ active users",
           "$77K peak monthly revenue",
@@ -562,6 +562,14 @@
           "pipeline": "Built a pipeline for parsing 50+ sources and loading them into databases.",
           "grafana": "Production operations and metric visualization are built on Grafana."
         }
+      },
+      "quant": {
+        "title": "Quant Challenges",
+        "description": "An independent SEO portal for quantitative finance competitions. I built the site and its search-focused content structure to connect researchers with relevant opportunities."
+      },
+      "lab": {
+        "title": "Spy2Money / ResearchLAB",
+        "description": "Building a system for automated strategy discovery, candidate generation and reproducible evaluation. I participate in Quantiacs as exploit and want to scale research throughput while preserving rigorous checks."
       }
     }
   },
@@ -598,13 +606,41 @@
     "rows": "6M+ rows per day",
     "storage": "DragonFlyDB fast storage",
     "analytics": "ClickHouse analytics",
-    "users": "1M+ active users",
+    "users": "1M+ people reached",
     "peak": "$77K peak monthly revenue",
     "ml": "25–40% improvement in ML accuracy",
-    "live": "Live production platform"
+    "live": "Live production platform",
+    "teamSize": "15+ developers on the team"
   },
   "theme": {
     "light": "Switch to light theme",
     "dark": "Switch to dark theme"
+  },
+  "growthProof": {
+    "title": "Growth work you can inspect",
+    "subtitle": "A live SEO portal, a conversational product used at scale, and documented visibility in AI search. Each result has its own scope and evidence.",
+    "seo": {
+      "label": "Built, launched & growing",
+      "description": "I created an SEO portal for quantitative trading and research competitions. By September 2026 it was generating around 20 targeted Google Search clicks a day, connecting researchers with relevant opportunities.",
+      "clickLabel": "Google Search clicks",
+      "impressionLabel": "Search impressions",
+      "period": "Google Search Console · August 25–September 21, 2026. Clicks are not unique users.",
+      "goal": "Next ambition: 1,000+ daily visitors through broader search coverage and useful content. This is a growth target, not an achieved result.",
+      "link": "Explore Quant Challenges",
+      "imageAlt": "Google Search Console: 318 clicks, 12.3 thousand impressions and the top Quant Challenges pages",
+      "caption": "Search Console snapshot supplied September 23, 2026. Open the image to inspect the report."
+    },
+    "aida": {
+      "metric": "1M+ people · 15+ developers",
+      "title": "AIDA: conversations at scale",
+      "description": "As CTO and team lead at AISales, I led the development and launch of a financial chatbot that interacted with over one million people across VK, WhatsApp and Telegram. My work connected product delivery, conversational journeys and relevant financial offers.",
+      "link": "Watch the product demo"
+    },
+    "ai": {
+      "metric": "441 impressions · Google generative AI",
+      "title": "Visibility beyond traditional search",
+      "description": "I work on discoverability in ChatGPT and other AI systems. The supplied Search Console report records 441 impressions in Google’s generative AI features over the selected three-month period. This measures Google visibility, not ChatGPT referrals.",
+      "link": "View the AI search report"
+    }
   }
 }

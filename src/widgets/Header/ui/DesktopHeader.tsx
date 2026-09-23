@@ -19,7 +19,7 @@ export const DesktopHeader: FC<DesktopHeaderProps> = ({ isScrolled }) => {
   const isDark = theme === 'dark';
 
   const navItems = [
-    { href: '/#hero', label: 'menu.home', icon: RiHome4Line },
+    { href: '/#highlights', label: 'menu.results', icon: RiHome4Line },
     { href: '/#services', label: 'menu.services', icon: RiCustomerService2Line },
     { href: '/#portfolio', label: 'menu.portfolio', icon: RiBriefcase2Line },
     { href: '/#resume', label: 'menu.resume', icon: RiProfileLine },

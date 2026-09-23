@@ -32,6 +32,18 @@ const PortfolioComponent: FC = () => {
 
   const projects: Project[] = [
     {
+      title: t('portfolio.projects.quant.title'),
+      description: t('portfolio.projects.quant.description'),
+      tags: ['SEO', 'Content', 'Search Console', 'Quant finance'],
+      link: 'https://quantchallenges.com/'
+    },
+    {
+      title: t('portfolio.projects.lab.title'),
+      description: t('portfolio.projects.lab.description'),
+      tags: ['Research', 'Automation', 'Python', 'Quantiacs'],
+      link: 'https://quantiacs.com/statistic/20595101'
+    },
+    {
       title: t('portfolio.projects.spy2money.title'),
       description: t('portfolio.projects.spy2money.description'),
       tags: ['Trading Analytics', 'Redis', 'ClickHouse', 'Grafana', 'ETL', 'Data Engineering'],
@@ -58,9 +70,7 @@ const PortfolioComponent: FC = () => {
       link: 'https://t.me/aida_finance_bot',
       metrics: [
         t('projectDetails.users'),
-        t('projectDetails.peak'),
-        '99.9% uptime',
-        t('projectDetails.ml')
+        t('projectDetails.teamSize')
       ],
       videos: [
         {
@@ -73,18 +83,7 @@ const PortfolioComponent: FC = () => {
         }
       ]
     },
-    {
-      title: t('portfolio.projects.assistant.title'),
-      description: t('portfolio.projects.assistant.description'),
-      tags: ['AI', 'TypeScript', 'Node.js', 'React', 'OpenAI'],
-      link: '#'
-    },
-    {
-      title: t('portfolio.projects.analytics.title'),
-      description: t('portfolio.projects.analytics.description'),
-      tags: ['Python', 'TensorFlow', 'React', 'AWS'],
-      link: '#'
-    }
+
   ];
 
   return (

@@ -7,7 +7,7 @@ export const MobileMenu: FC = () => {
   const { isOpen, toggle } = useMobileMenuStore();
   const { t } = useLocale();
   const navItems = [
-    { href: '/#hero', label: t('menu.home') },
+    { href: '/#highlights', label: t('menu.results') },
     { href: '/#services', label: t('menu.services') },
     { href: '/#portfolio', label: t('menu.portfolio') },
     { href: '/#resume', label: t('menu.resume') },

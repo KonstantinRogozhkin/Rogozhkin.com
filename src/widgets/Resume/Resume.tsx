@@ -105,8 +105,8 @@ export const Resume: FC = () => {
             className="pt-4"
           >
             <motion.a
-              href="/resume.pdf"
-              download="Konstantin_Rogozhkin_Resume.pdf"
+              href="/resume-quantiacs.pdf"
+              download="Konstantin_Rogozhkin_Growth_Manager.pdf"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className={cn(

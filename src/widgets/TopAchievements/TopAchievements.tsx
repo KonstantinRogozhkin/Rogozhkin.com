@@ -1,131 +1,53 @@
-import { FC, memo } from 'react';
 import { Section } from '@/shared/ui/layouts';
 import { useTheme } from '@/entities/theme';
 import { useLocale } from '@/entities/locale';
 import { cn } from '@/shared/lib/utils';
-import { motion } from 'framer-motion';
 
-const TopAchievementsComponent: FC = () => {
+export const TopAchievements = () => {
   const { theme } = useTheme();
   const { t } = useLocale();
   const isDark = theme === 'dark';
-
-  const items = [
-    {
-      badge: t('highlights.items.spy2money.badge'),
-      title: t('highlights.items.spy2money.title'),
-      description: t('highlights.items.spy2money.description'),
-      metric: t('highlights.items.spy2money.metric'),
-    },
-    {
-      badge: t('highlights.items.aida.badge'),
-      title: t('highlights.items.aida.title'),
-      description: t('highlights.items.aida.description'),
-      metric: t('highlights.items.aida.metric'),
-    },
-    {
-      badge: t('highlights.items.grafana.badge'),
-      title: t('highlights.items.grafana.title'),
-      description: t('highlights.items.grafana.description'),
-      metric: t('highlights.items.grafana.metric'),
-    },
+  const proof = [
+    { metric: t('growthProof.aida.metric'), title: t('growthProof.aida.title'), description: t('growthProof.aida.description'), href: 'https://youtu.be/hVCfZOopJcY', link: t('growthProof.aida.link') },
+    { metric: t('growthProof.ai.metric'), title: t('growthProof.ai.title'), description: t('growthProof.ai.description'), href: '/quantchallenges-ai-search.png', link: t('growthProof.ai.link') },
   ];
 
   return (
-    <Section
-      id="highlights"
-      className={cn(
-        'relative overflow-hidden',
-        isDark
-          ? 'before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_50%_50%,rgba(34,211,238,0.08),transparent_70%)]'
-          : 'before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_50%_50%,rgba(79,70,229,0.08),transparent_70%)]'
-      )}
-    >
-      <div className="text-center mb-12 opacity-0 animate-[fadeInUp_0.4s_ease-out_forwards]">
-        <h2 className={cn(
-          'text-3xl md:text-4xl font-bold mb-4',
-          isDark ? 'text-cyan-400' : 'text-indigo-600'
-        )}>
-          {t('highlights.title')}
-        </h2>
-        <p className={cn(
-          'text-lg max-w-3xl mx-auto',
-          isDark ? 'text-cyan-100/70' : 'text-zinc-600'
-        )}>
-          {t('highlights.subtitle')}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {items.map((item, index) => (
-          <motion.div
-            key={item.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className={cn(
-              'relative overflow-hidden rounded-2xl border p-6',
-              isDark
-                ? 'bg-[#0B1120]/90 border-cyan-500/20 shadow-[0_0_40px_rgba(34,211,238,0.06)]'
-                : 'bg-white/90 border-slate-200 shadow-[0_16px_50px_rgba(15,23,42,0.06)]'
-            )}
-          >
-            <div className={cn(
-              'absolute inset-x-0 top-0 h-1',
-              index === 0
-                ? isDark
-                  ? 'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'
-                  : 'bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400'
-                : index === 1
-                  ? isDark
-                    ? 'bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500'
-                    : 'bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-400'
-                  : isDark
-                    ? 'bg-gradient-to-r from-fuchsia-400 via-purple-400 to-cyan-400'
-                    : 'bg-gradient-to-r from-violet-500 via-purple-500 to-cyan-400'
-            )} />
-
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <span className={cn(
-                'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]',
-                isDark ? 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/20' : 'bg-indigo-50 text-indigo-600 border border-indigo-200'
-              )}>
-                {item.badge}
-              </span>
-              <span className={cn(
-                'text-xs font-medium',
-                isDark ? 'text-cyan-100/40' : 'text-zinc-400'
-              )}>
-                {index + 1}
-              </span>
-            </div>
-
-            <h3 className={cn(
-              'text-xl font-bold mb-3',
-              isDark ? 'text-cyan-400' : 'text-indigo-600'
-            )}>
-              {item.title}
-            </h3>
-
-            <p className={cn(
-              'text-sm leading-6 mb-4',
-              isDark ? 'text-cyan-100/70' : 'text-zinc-600'
-            )}>
-              {item.description}
-            </p>
-
-            <div className={cn(
-              'rounded-xl px-4 py-3 text-sm font-semibold',
-              isDark ? 'bg-cyan-500/5 text-cyan-100/80 border border-cyan-500/10' : 'bg-slate-50 text-zinc-700 border border-slate-200'
-            )}>
-              {item.metric}
-            </div>
-          </motion.div>
-        ))}
+    <Section id="highlights">
+      <div className="relative z-10">
+        <h2 className="font-heading text-3xl md:text-4xl">{t('growthProof.title')}</h2>
+        <p className="mt-4 max-w-3xl opacity-80">{t('growthProof.subtitle')}</p>
+        <article className={cn('mt-10 rounded-2xl border overflow-hidden grid lg:grid-cols-2', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
+          <div className="p-6 md:p-10">
+            <p className={cn('font-mono text-xs uppercase tracking-wider', isDark ? 'text-cyan-300' : 'text-indigo-700')}>{t('growthProof.seo.label')}</p>
+            <h3 className="text-2xl font-semibold mt-4">Quant Challenges</h3>
+            <p className="mt-4 leading-relaxed opacity-80">{t('growthProof.seo.description')}</p>
+            <dl className="grid grid-cols-2 gap-6 my-8">
+              <div><dt className="text-sm opacity-75">{t('growthProof.seo.clickLabel')}</dt><dd className="text-4xl font-semibold mt-2">318</dd></div>
+              <div><dt className="text-sm opacity-75">{t('growthProof.seo.impressionLabel')}</dt><dd className="text-4xl font-semibold mt-2">12.3K</dd></div>
+            </dl>
+            <p className="text-xs opacity-70">{t('growthProof.seo.period')}</p>
+            <p className="mt-4 text-sm leading-relaxed">{t('growthProof.seo.goal')}</p>
+            <a href="https://quantchallenges.com/" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 underline underline-offset-4">{t('growthProof.seo.link')} ↗</a>
+          </div>
+          <figure className={cn('p-5 md:p-8 flex flex-col justify-center', isDark ? 'bg-slate-800' : 'bg-slate-100')}>
+            <a href="/quantchallenges-search-insights.png" target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              <img src="/quantchallenges-search-insights.png" alt={t('growthProof.seo.imageAlt')} loading="lazy" width={1518} height={1490} className="w-full h-auto" />
+            </a>
+            <figcaption className="text-xs mt-4 opacity-75">{t('growthProof.seo.caption')}</figcaption>
+          </figure>
+        </article>
+        <div className="grid md:grid-cols-2 gap-6 mt-6">
+          {proof.map(item => (
+            <article key={item.href} className={cn('rounded-2xl border p-6 md:p-8', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
+              <p className={cn('font-mono text-sm', isDark ? 'text-cyan-300' : 'text-indigo-700')}>{item.metric}</p>
+              <h3 className="text-xl font-semibold mt-3">{item.title}</h3>
+              <p className="mt-3 leading-relaxed opacity-80">{item.description}</p>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-block mt-5 underline underline-offset-4">{item.link} ↗</a>
+            </article>
+          ))}
+        </div>
       </div>
     </Section>
   );
 };
-
-export const TopAchievements = memo(TopAchievementsComponent);
