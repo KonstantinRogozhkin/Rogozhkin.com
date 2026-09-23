@@ -12,6 +12,7 @@
     "prepare": "husky install",
     "generate:qr": "node scripts/dev/generate-qr-code.js",
     "generate:resume": "node scripts/dev/generate-resume-pdf.js",
+    "generate:resume:quantiacs": "python3 scripts/dev/generate-resume-quantiacs.py",
     "generate:resume:xai": "node scripts/dev/generate-resume-xai-pdf.js",
     "generate:resume:xai:ru": "node scripts/dev/generate-resume-xai-ru-pdf.js",
     "generate:resume:xai:all": "node scripts/dev/generate-resume-xai-pdf.js && node scripts/dev/generate-resume-xai-ru-pdf.js",
