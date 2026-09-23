@@ -21,6 +21,7 @@ i18n
 
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',
+      requestOptions: { cache: 'no-store' },
     },
 
     detection: {
@@ -32,4 +33,4 @@ i18n
     ns: ['common'],
   });
 
-export default i18n; 
+export default i18n;
