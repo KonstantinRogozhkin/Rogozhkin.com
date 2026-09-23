@@ -47,7 +47,7 @@
     },
     "headline": "I build products. And the channels that bring people to them.",
     "profileTitle": "Growth thinking. Builder execution.",
-    "availability": "Currently working. Open to discussing a Growth Manager role, collaboration format and availability."
+    "availability": "Currently working. Open to discussing a Growth Manager role; scope, schedule and start date by agreement."
   },
   "highlights": {
     "title": "Top Achievements",
@@ -528,10 +528,8 @@
         "title": "AIDA Finance Bot",
         "description": "Financial chatbot developed at AISales. I led the team and launch, helping people discover relevant financial offers through VK, WhatsApp and Telegram.",
         "metrics": [
-          "1M+ active users",
-          "$77K peak monthly revenue",
-          "99.9% uptime",
-          "25-40% ML accuracy improvement"
+          "1M+ people reached",
+          "15+ developers"
         ],
         "videos": [
           {
@@ -637,10 +635,47 @@
       "link": "Watch the product demo"
     },
     "ai": {
-      "metric": "441 impressions · Google generative AI",
+      "metric": "41 ChatGPT sessions · 441 Google AI impressions",
       "title": "Visibility beyond traditional search",
-      "description": "I work on discoverability in ChatGPT and other AI systems. The supplied Search Console report records 441 impressions in Google’s generative AI features over the selected three-month period. This measures Google visibility, not ChatGPT referrals.",
+      "description": "GA4 attributes 41 sessions to chatgpt.com / ai-assistant between August 25 and September 21, 2026. Separately, the supplied Search Console report records 441 impressions in Google’s generative AI features over its selected three-month period. Sessions and impressions measure different things; attribution does not reveal the exact AI answer.",
       "link": "View the AI search report"
     }
+  },
+  "caseStudies": {
+    "details": "My contribution & implementation",
+    "quant": {
+      "role": "Founder · SEO & product development",
+      "impact": "A working acquisition channel for a focused quantitative finance audience.",
+      "detail": "Built the portal and search-oriented content structure, including competition listings, topic pages and individual opportunities. My next growth loop is to help visitors find a relevant competition, follow through to its official site and return for new opportunities."
+    },
+    "aida": {
+      "role": "CTO · Team lead at AISales",
+      "impact": "Over 1 million people interacted with AIDA. Led a team of 15+ developers.",
+      "detail": "Led product development and launch across VK, WhatsApp and Telegram. The conversational journey connected people seeking loans with relevant financial offers; offer matching used machine learning. Developed chatbots for Leads.su and a TELE2 pilot. The million-person figure describes cumulative interaction reach, not monthly active users or users I personally acquired."
+    },
+    "lab": {
+      "role": "Product builder · Quant researcher",
+      "impact": "Turning research ideas into strategy candidates that can be evaluated reproducibly.",
+      "detail": "ResearchLAB automates candidate generation and evaluation within Spy2Money. I also design the platform’s data pipelines and analytics infrastructure using ClickHouse, DragonFlyDB and Grafana. Growth opportunity: generate more useful candidates while preserving evaluation quality and making the workflow accessible to researchers."
+    }
+  },
+  "seoCase": {
+    "title": "Case study: from search intent to a live product",
+    "problemLabel": "Audience & hypothesis",
+    "problem": "Quant researchers need relevant competitions and research opportunities. A searchable, topic-based catalogue can connect that demand with useful destinations.",
+    "actionLabel": "What I built",
+    "action": "Launched Quant Challenges with competition listings and dedicated topic pages. Structured the content around quantitative finance and trading searches.",
+    "resultLabel": "Observed result",
+    "result": "318 Google Search clicks and 12.3K impressions from August 25 to September 21, 2026. The competitions overview page received 116 clicks, up 241% in the supplied comparison.",
+    "nextLabel": "Next experiment",
+    "next": "Test whether clearer competition details and a stronger official-site call to action increase outbound visits. Measure outbound clicks per competition-detail session and repeat visits before expanding traffic.",
+    "scope": "This is an observed launch result, not a controlled A/B test. Registrations on organisers’ websites require partner attribution; an outbound click alone does not prove registration."
+  },
+  "growthJourney": {
+    "title": "Beyond acquisition: visitors take the next step",
+    "outbound": "Outbound link clicks",
+    "people": "Users who clicked outbound links",
+    "returning": "Returning users",
+    "scope": "GA4 · August 25–September 21, 2026 · all traffic sources. Existing outbound-click tracking includes all external destinations, not only competitions. These are separate metrics, not a cohort funnel; they do not measure registrations or subscriptions."
   }
 }
