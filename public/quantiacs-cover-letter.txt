@@ -16,6 +16,10 @@ I also develop chatbot-assisted acquisition workflows for LinkedIn and other soc
 
 I also work on AI search visibility (GEO/AEO), optimizing websites so that ChatGPT and other AI systems can discover and recommend them. Quant Challenges already has measurable visibility in Google's generative AI features: Search Console shows 441 impressions for the selected three-month period. The supporting screenshots are included in my CV.
 
+At Spy2Money, I am also building ResearchLAB, a system for automated strategy discovery, candidate generation and reproducible evaluation, including out-of-sample and robustness checks. My strategies are publicly evaluated under the Quantiacs account 'exploit', including ResearchLAB submissions. As checked on September 23, Q25 MACD RSI75 Vol Cap 40 showed an out-of-sample Sharpe ratio of 2.485 with 62 days after submission displayed on the leaderboard: https://quantiacs.com/statistic/20261396. A ResearchLAB example is available at https://quantiacs.com/statistic/20595101; its evaluation history is still short.
+
+I would also welcome discussing how to scale this research system to generate and evaluate more candidates and develop a broader set of robust strategies. Together with my growth experience, this gives me a practical understanding of both attracting researchers and helping them become productive participants.
+
 At Quantiacs, I would be interested in combining search-focused content with participant feedback to understand what helps researchers discover the platform, register and submit their first strategy. I would measure success through qualified acquisition, activation and returning participants, then use those findings to improve content and test additional channels and partnerships.
 
 I am currently working, and I would welcome a conversation about the role's scope, collaboration format and availability. My CV is attached, including Google Search Console screenshots showing the portal's organic search traction and 236 indexed pages. You can find more about my work at https://rogozhkin.com.
