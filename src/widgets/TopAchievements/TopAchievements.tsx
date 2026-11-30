@@ -45,10 +45,45 @@ export const TopAchievements = () => {
         <h2 className="font-heading text-3xl md:text-4xl">{t('quantProof.title')}</h2>
         <p className="mt-4 max-w-3xl opacity-80">{t('quantProof.subtitle')}</p>
 
-        {/* Flagship Hyperliquid Quant DeFi Desk */}
+        {/* Public Out-of-Sample Quant Competition Benchmarks */}
+        <section aria-labelledby="benchmarks-title" className="mt-10">
+          <h3 id="benchmarks-title" className="text-xl font-semibold">
+            {t('quantProof.benchmarksTitle')}
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+            {benchmarks.map((item) => (
+              <article
+                key={item.title}
+                className={cn(
+                  'rounded-2xl border p-6 flex flex-col',
+                  isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white',
+                )}
+              >
+                <p className={cn('font-mono text-3xl font-bold', isDark ? 'text-cyan-300' : 'text-indigo-600')}>
+                  {item.rank}
+                </p>
+                <h4 className="text-lg font-semibold mt-3">{item.title}</h4>
+                <p className="font-mono text-xs opacity-70 mt-1">{item.meta}</p>
+                <p className="mt-3 text-sm leading-relaxed opacity-85 flex-1">{item.detail}</p>
+                {item.href && item.linkLabel && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-4 text-sm underline underline-offset-4"
+                  >
+                    {item.linkLabel} ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Production Systems & Research Infrastructure Scale */}
         <article
           className={cn(
-            'mt-10 rounded-2xl border overflow-hidden grid lg:grid-cols-[1.25fr_1fr]',
+            'mt-8 rounded-2xl border overflow-hidden grid lg:grid-cols-[1.25fr_1fr]',
             isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white',
           )}
         >
@@ -62,19 +97,19 @@ export const TopAchievements = () => {
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-5 my-8">
               <div>
                 <dt className="text-xs opacity-75">{t('quantProof.hl.m1Label')}</dt>
-                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">5.6 µs</dd>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">100M+</dd>
               </div>
               <div>
                 <dt className="text-xs opacity-75">{t('quantProof.hl.m2Label')}</dt>
-                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">97.2%</dd>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">6M+/d</dd>
               </div>
               <div>
                 <dt className="text-xs opacity-75">{t('quantProof.hl.m3Label')}</dt>
-                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">5-DEX</dd>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">1,000+</dd>
               </div>
               <div>
                 <dt className="text-xs opacity-75">{t('quantProof.hl.m4Label')}</dt>
-                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">540+</dd>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">3 Exits</dd>
               </div>
             </dl>
 
@@ -82,7 +117,7 @@ export const TopAchievements = () => {
 
             <div className="flex flex-wrap gap-5 mt-6">
               <a
-                href="https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi"
+                href="https://spy2money.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn('font-medium underline underline-offset-4', isDark ? 'text-cyan-300' : 'text-indigo-700')}
@@ -90,7 +125,7 @@ export const TopAchievements = () => {
                 {t('quantProof.hl.repoLink')} ↗
               </a>
               <a
-                href="https://hl-quant.95-217-163-111.sslip.io/"
+                href="https://quantchallenges.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium underline underline-offset-4 opacity-90 hover:opacity-100"
@@ -125,47 +160,12 @@ export const TopAchievements = () => {
               </ul>
             </div>
             <p className="mt-6 pt-4 border-t border-current/15 font-mono text-xs opacity-75">
-              Python 3.11 · hyperliquid-python-sdk · EIP-712 · HyperEVM Chain 999 · Polars · FastAPI
+              Python · Polars · LightGBM · PyTorch · ClickHouse · DuckDB · FastAPI · Docker
             </p>
           </div>
         </article>
 
-        {/* Public Out-of-Sample Quant Competition Benchmarks */}
-        <section aria-labelledby="benchmarks-title" className="mt-8">
-          <h3 id="benchmarks-title" className="text-xl font-semibold">
-            {t('quantProof.benchmarksTitle')}
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
-            {benchmarks.map((item) => (
-              <article
-                key={item.title}
-                className={cn(
-                  'rounded-2xl border p-6 flex flex-col',
-                  isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white',
-                )}
-              >
-                <p className={cn('font-mono text-3xl font-bold', isDark ? 'text-cyan-300' : 'text-indigo-600')}>
-                  {item.rank}
-                </p>
-                <h4 className="text-lg font-semibold mt-3">{item.title}</h4>
-                <p className="font-mono text-xs opacity-70 mt-1">{item.meta}</p>
-                <p className="mt-3 text-sm leading-relaxed opacity-85 flex-1">{item.detail}</p>
-                {item.href && item.linkLabel && (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block mt-4 text-sm underline underline-offset-4"
-                  >
-                    {item.linkLabel} ↗
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Expandable Microstructure & Execution Discipline Note */}
+        {/* Expandable Research & Execution Discipline Note */}
         <details
           className={cn(
             'mt-6 rounded-2xl border p-6 md:p-8',

@@ -7,21 +7,21 @@ import { cn } from '@/shared/lib/utils';
 
 const getTimelineData = (t: (key: string) => string) => [
   {
-    period: t('resume.timeline.hlquant.period'),
-    company: 'Hyperliquid Quant DeFi',
-    position: t('resume.timeline.hlquant.position'),
-    description: t('resume.timeline.hlquant.description'),
-    icon: (
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 17l6-6 4 4 8-8M14 7h7v7" />
-    ),
-  },
-  {
     period: t('resume.timeline.spy2money.period'),
     company: 'Spy2Money & ResearchLAB',
     position: t('resume.timeline.spy2money.position'),
     description: t('resume.timeline.spy2money.description'),
     icon: (
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+    ),
+  },
+  {
+    period: t('resume.timeline.quantchallenges.period'),
+    company: 'Quant Challenges & Hedge Fund Atlas',
+    position: t('resume.timeline.quantchallenges.position'),
+    description: t('resume.timeline.quantchallenges.description'),
+    icon: (
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 17l6-6 4 4 8-8M14 7h7v7" />
     ),
   },
   {
@@ -35,7 +35,7 @@ const getTimelineData = (t: (key: string) => string) => [
   },
   {
     period: t('resume.timeline.neira.period'),
-    company: 'NEiRA AI & Quant Challenges',
+    company: 'NEiRA AI',
     position: t('resume.timeline.neira.position'),
     description: t('resume.timeline.neira.description'),
     icon: (
@@ -90,7 +90,7 @@ export const Resume: FC = () => {
 
   const timeline = getTimelineData(t);
   const education = getEducationData(t);
-  const resumeHref = currentLanguage === 'ru' ? '/resume-defi-trader-ru.pdf' : '/resume-defi-trader.pdf';
+  const resumeHref = currentLanguage === 'ru' ? '/resume-ru.pdf' : '/resume.pdf';
 
   return (
     <Section id="resume" className="relative overflow-hidden">

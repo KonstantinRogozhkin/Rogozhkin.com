@@ -8,16 +8,6 @@ export const Portfolio = () => {
   const { t } = useLocale();
   const projects = [
     {
-      title: t('portfolio.projects.hlquant.title'),
-      description: t('portfolio.projects.hlquant.description'),
-      role: t('caseStudies.hlquant.role'),
-      impact: t('caseStudies.hlquant.impact'),
-      detail: t('caseStudies.hlquant.detail'),
-      href: 'https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi',
-      secondaryHref: 'https://hl-quant.95-217-163-111.sslip.io/',
-      secondaryLabel: t('portfolio.liveDesk'),
-    },
-    {
       title: t('portfolio.projects.lab.title'),
       description: t('portfolio.projects.lab.description'),
       role: t('caseStudies.lab.role'),
@@ -32,6 +22,16 @@ export const Portfolio = () => {
       impact: t('caseStudies.quant.impact'),
       detail: t('caseStudies.quant.detail'),
       href: 'https://quantchallenges.com/',
+    },
+    {
+      title: t('portfolio.projects.hlquant.title'),
+      description: t('portfolio.projects.hlquant.description'),
+      role: t('caseStudies.hlquant.role'),
+      impact: t('caseStudies.hlquant.impact'),
+      detail: t('caseStudies.hlquant.detail'),
+      href: 'https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi',
+      secondaryHref: 'https://hl-quant.95-217-163-111.sslip.io/',
+      secondaryLabel: t('portfolio.liveDesk'),
     },
     {
       title: t('portfolio.projects.aida.title'),
@@ -77,7 +77,10 @@ export const Portfolio = () => {
                   href={project.secondaryHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn('underline underline-offset-4 font-medium', theme === 'dark' ? 'text-cyan-300' : 'text-indigo-700')}
+                  className={cn(
+                    'underline underline-offset-4 font-medium',
+                    theme === 'dark' ? 'text-cyan-300' : 'text-indigo-700',
+                  )}
                 >
                   {project.secondaryLabel} ↗
                 </a>

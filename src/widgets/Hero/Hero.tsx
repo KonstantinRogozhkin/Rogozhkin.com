@@ -7,7 +7,7 @@ export const Hero = () => {
   const { theme } = useTheme();
   const { t, currentLanguage } = useLocale();
   const isDark = theme === 'dark';
-  const resumeHref = currentLanguage === 'ru' ? '/resume-defi-trader-ru.pdf' : '/resume-defi-trader.pdf';
+  const resumeHref = currentLanguage === 'ru' ? '/resume-ru.pdf' : '/resume.pdf';
 
   return (
     <Section id="hero" className="relative overflow-hidden" containerClassName="relative z-10">

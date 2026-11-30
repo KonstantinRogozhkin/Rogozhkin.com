@@ -1,4 +1,4 @@
-"""Generate the 1-page English DeFi Trader (Hyperliquid) resume PDF with ReportLab."""
+"""Generate the canonical 1-page English resume PDF (public/resume.pdf) with ReportLab."""
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor
@@ -11,7 +11,7 @@ from reportlab.pdfgen import canvas
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "public" / "resume-defi-trader.pdf"
+OUTPUT = ROOT / "public" / "resume.pdf"
 PHOTO = ROOT / "public" / "main-photo.png"
 REGULAR = "/System/Library/Fonts/Supplemental/Arial.ttf"
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
@@ -105,18 +105,18 @@ def main_heading(c: canvas.Canvas, index: str, title: str, y: float) -> float:
     c.setFont("Arial-Bold", 7.4)
     c.setFillColor(ACCENT)
     c.drawString(MAIN_X, y, index)
-    c.setFont("Arial-Bold", 11.7)
+    c.setFont("Arial-Bold", 11.6)
     c.setFillColor(INK)
     c.drawString(MAIN_X + 20, y - 0.5, title)
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(MAIN_X + 20, y - 6.5, MAIN_RIGHT, y - 6.5)
-    return y - 19.5
+    return y - 19
 
 
 def draw_bullets(c: canvas.Canvas, items: list[str], y: float) -> float:
     for item in items:
-        c.setFont("Arial-Bold", 8.6)
+        c.setFont("Arial-Bold", 8.7)
         c.setFillColor(BLUE)
         c.drawString(MAIN_X, y, "•")
         y = draw_text(
@@ -126,11 +126,11 @@ def draw_bullets(c: canvas.Canvas, items: list[str], y: float) -> float:
             y,
             MAIN_WIDTH - 10.5,
             font="Arial",
-            size=8.45,
-            leading=10.05,
+            size=8.55,
+            leading=10.35,
             color=INK,
         )
-        y -= 2.6
+        y -= 3.2
     return y
 
 
@@ -142,36 +142,36 @@ def draw_role(
     title: str,
     items: list[str],
     url: str | None = None,
-    repo_label: str | None = None,
+    link_badge: str | None = None,
 ) -> float:
-    comp_w = stringWidth(company, "Arial-Bold", 10.1)
-    date_w = stringWidth(date, "Arial", 8.1)
-    repo_w = stringWidth(f"  ·  {repo_label}", "Arial", 7.8) if repo_label else 0.0
-    assert comp_w + repo_w + date_w + 14 <= MAIN_WIDTH, (
-        f"Role header overlap: {company} ({comp_w + repo_w + date_w:.1f} vs {MAIN_WIDTH:.1f})"
+    comp_w = stringWidth(company, "Arial-Bold", 10.0)
+    date_w = stringWidth(date, "Arial", 8.05)
+    badge_w = stringWidth(f"  ·  {link_badge}", "Arial", 7.75) if link_badge else 0.0
+    assert comp_w + badge_w + date_w + 14 <= MAIN_WIDTH, (
+        f"Role header overlap: {company} ({comp_w + badge_w + date_w:.1f} vs {MAIN_WIDTH:.1f})"
     )
 
-    c.setFont("Arial-Bold", 10.1)
+    c.setFont("Arial-Bold", 10.0)
     c.setFillColor(INK)
     c.drawString(MAIN_X, y, company)
-    if url and not repo_label:
+    if url and not link_badge:
         c.linkURL(url, (MAIN_X, y - 2, MAIN_X + comp_w, y + 10), relative=0)
 
-    if repo_label:
-        c.setFont("Arial", 7.8)
+    if link_badge:
+        c.setFont("Arial", 7.75)
         c.setFillColor(BLUE)
-        c.drawString(MAIN_X + comp_w, y, f"  ·  {repo_label}")
+        c.drawString(MAIN_X + comp_w, y, f"  ·  {link_badge}")
         if url:
-            c.linkURL(url, (MAIN_X, y - 2, MAIN_X + comp_w + repo_w, y + 10), relative=0)
+            c.linkURL(url, (MAIN_X, y - 2, MAIN_X + comp_w + badge_w, y + 10), relative=0)
 
-    c.setFont("Arial", 8.1)
+    c.setFont("Arial", 8.05)
     c.setFillColor(MUTED)
     c.drawRightString(MAIN_RIGHT, y, date)
-    y -= 11.4
-    c.setFont("Arial-Bold", 8.45)
+    y -= 11.2
+    c.setFont("Arial-Bold", 8.35)
     c.setFillColor(BLUE)
     c.drawString(MAIN_X, y, title)
-    return draw_bullets(c, items, y - 10.8)
+    return draw_bullets(c, items, y - 10.5)
 
 
 def main() -> None:
@@ -179,7 +179,7 @@ def main() -> None:
     pdfmetrics.registerFont(TTFont("Arial-Bold", BOLD))
 
     c = canvas.Canvas(str(OUTPUT), pagesize=A4)
-    c.setTitle("Konstantin Rogozhkin - DeFi Trader (Hyperliquid) Resume")
+    c.setTitle("Konstantin Rogozhkin — Quantitative Developer & Systematic Researcher")
     c.setAuthor("Konstantin Rogozhkin")
 
     # Sidebar background
@@ -210,7 +210,7 @@ def main() -> None:
     y_side -= 17
     y_side = draw_text(
         c,
-        "DeFi & Algorithmic Trader · Quantitative Developer",
+        "Quantitative Developer & Systematic Researcher",
         SIDE_PADDING,
         y_side,
         SIDE_TEXT,
@@ -231,8 +231,8 @@ def main() -> None:
     y_side = side_single_line(c, "Remote", y_side, size=7.4)
     y_side -= 9
 
-    # Verified Benchmarks (independent baseline for oversized #2 per SKILL.md rule 26)
-    y_side = side_heading(c, "Quant Benchmarks", y_side)
+    # Public Quant Benchmarks
+    y_side = side_heading(c, "Public Benchmarks", y_side)
     y_side -= 16
     c.setFont("Arial-Bold", 29)
     c.setFillColor(WHITE)
@@ -258,24 +258,24 @@ def main() -> None:
         y_side = side_single_line(c, badge, y_side, size=7.25, leading=10.2, color=SIDE_MUTED)
     y_side -= 9
 
-    # Technical Stack
-    y_side = side_heading(c, "Technical Stack", y_side)
+    # Core Stack (matches LinkedIn general profile)
+    y_side = side_heading(c, "Core Stack", y_side)
     for skill_line in [
         "Python (15+ yrs) · Async / WS",
-        "Hyperliquid SDK · EIP-712",
-        "CCXT · HyperEVM JSON-RPC",
         "NumPy · Pandas · Polars",
+        "LightGBM · PyTorch · Sklearn",
         "ClickHouse · DuckDB · SQL",
-        "FastAPI · Docker · TypeScript",
-        "Rust (Solana Anchor)",
+        "FastAPI · CCXT · Web3 RPC",
+        "TypeScript · React / Next.js",
+        "Go · Docker · Grafana",
     ]:
-        y_side = side_single_line(c, skill_line, y_side, font="Arial-Bold", size=7.55, leading=10.8, color=WHITE)
+        y_side = side_single_line(c, skill_line, y_side, font="Arial-Bold", size=7.5, leading=10.8, color=WHITE)
     y_side -= 9
 
     # Languages
     y_side = side_heading(c, "Languages", y_side)
-    y_side = side_single_line(c, "Russian — Native / Fluent", y_side, font="Arial-Bold", size=7.65, leading=10.6, color=WHITE)
-    y_side = side_single_line(c, "English — Full Professional", y_side, font="Arial", size=7.55, leading=10.4, color=SIDE_MUTED)
+    y_side = side_single_line(c, "Russian — Native", y_side, font="Arial-Bold", size=7.65, leading=10.6, color=WHITE)
+    y_side = side_single_line(c, "English — Full Professional", y_side, font="Arial", size=7.5, leading=10.4, color=SIDE_MUTED)
 
     # Education pinned near bottom
     y_edu = 72
@@ -306,101 +306,117 @@ def main() -> None:
 
     # Main column header
     y = PAGE_HEIGHT - 16 * mm
-    c.setFont("Arial-Bold", 20)
+    h1 = "Quantitative & Trading Systems"
+    h1_size = 19.5
+    assert stringWidth(h1, "Arial-Bold", h1_size) <= MAIN_WIDTH, "H1 too wide"
+    c.setFont("Arial-Bold", h1_size)
     c.setFillColor(INK)
-    c.drawString(MAIN_X, y, "DeFi & Systematic Crypto Trading")
+    c.drawString(MAIN_X, y, h1)
     y -= 15.5
-    c.setFont("Arial-Bold", 9.4)
+    sub_h1 = "Systematic Strategies · Market Microstructure · High-Load Data Infrastructure"
+    assert stringWidth(sub_h1, "Arial-Bold", 9.3) <= MAIN_WIDTH, "Subtitle too wide"
+    c.setFont("Arial-Bold", 9.3)
     c.setFillColor(BLUE)
-    c.drawString(MAIN_X, y, "Hyperliquid (HyperCore & HyperEVM) · Market Making · Cross-DEX Arbitrage · Python")
+    c.drawString(MAIN_X, y, sub_h1)
     y -= 16
     y = draw_text(
         c,
-        "Algorithmic trader and quantitative developer with 15+ years in production Python and low-latency data systems, and hands-on systematic crypto trading since 2020. I design and operate Hyperliquid market-making, funding/basis arbitrage, and execution engines alongside live delta-neutral derivatives strategies and top-ranked out-of-sample quant models.",
+        "Quantitative developer, system architect, and technical founder (3 startup exits) with 15+ years in production Python, ML, and distributed data platforms, and hands-on algorithmic trading since 2020. Creator of Spy2Money, ResearchLAB, and Quant Challenges, focusing on reproducible out-of-sample validation, execution-aware modeling, and real-time market systems.",
         MAIN_X,
         y,
         MAIN_WIDTH,
         font="Arial",
-        size=8.8,
-        leading=10.6,
+        size=8.7,
+        leading=10.5,
         color=INK,
     )
-    y -= 10
+    y -= 9.5
 
     # Section 01
-    y = main_heading(c, "01", "Hyperliquid & Algorithmic Crypto Trading", y)
+    y = main_heading(c, "01", "Quantitative Platforms & Systematic Trading", y)
     y = draw_role(
         c,
         y,
-        "Hyperliquid Quant DeFi",
-        "2026 – Present",
-        "Founder & Lead Quant Developer — HyperCore L1 · HyperEVM · Cross-DEX Desk",
+        "Spy2Money & ResearchLAB",
+        "Jan 2024 – Present",
+        "Quantitative Developer, System Architect & Founder of ResearchLAB",
         [
-            "Built an Avellaneda–Stoikov v2 market maker (5.6 µs p50 quote latency, Mainnet WS κ-calibration on BTC/ETH, Top-5 L2 OBI microprice tilt, Binance lead-lag toxic-flow pull, VPIN widening) and a pure Post-Only ALO batch executor (bulk_orders/bulk_modify, EIP-712 trade-only agent wallet, schedule_cancel dead-man switch, 5-sig-fig rounding); achieved 97.2% maker share and 80.6% ALO fill rate across 269 live Hyperliquid Testnet fills.",
-            "Engineered Mainnet L2 paper/shadow arbitrage sleeves gated by a 9-point Mainnet Go-Live checklist: HyperCore Spot+Perp cash-and-carry (UBTC/UETH/USOL + HLP sweep), 5-DEX funding/basis (Hyperliquid × Lighter × Extended × dYdX v4 × Paradex with $10k/$50k L2 VWAP slippage caps), HIP-3 cross-builder equity/RWA perps (xyz/io/para split-margin), CEX×DEX (OKX/Bybit/Binance), and cointegrated Stat-Arb pairs.",
-            "Developed HyperEVM (Chain 999) L1Read precompile and Uniswap-V3 (HyperSwap/Project X) pool dislocation scanners, Pendle Boros fixed-vs-floating funding locks, HLP child-vault delta-hedge and whale liquidation-wall monitors, a 60,370-event :00 funding settlement OOS study, 15m clearinghouseState reconciliation (drift = 0), and 5% HWM drawdown kill-switches (44 Python modules, 540+ pytest checks).",
-        ],
-        url="https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi",
-        repo_label="KonstantinRogozhkin/hyperliquid-quant-defi",
-    )
-    y -= 5
-
-    y = draw_role(
-        c,
-        y,
-        "Systematic Crypto Derivatives & Public Quant Benchmarks",
-        "2020 – Present",
-        "Independent Algorithmic Trader & Quantitative Researcher",
-        [
-            "Designed and managed live Spot-Long + Perp/Futures-Short delta-neutral and geometric volatility-harvesting grid strategies on crypto derivatives (Binance, CCXT REST/WebSocket engines), removing long-side liquidation risk while actively controlling net portfolio delta (Δ), margin buffers, fee-to-carry ratios, and distance-to-liquidation.",
-            "Quantiacs Q25 Global Leaderboard: ranked #2 overall by participant account (exdattlee, verified 18 Aug 2026) with liquid systematic crypto strategies; lead submission achieved OOS Sharpe 3.19 vs IS 2.13 after 35 days (public leaderboard metric, not live P&L).",
-            "Cross-sectional & ML alpha benchmarks (2026): #8 in Qube Research & Technologies (QRT) Challenge Data, #14 in AlphaNova Biweekly Competition (hourly signals net of transaction costs with orthogonality gates), Gold in WorldQuant BRAIN (12 alphas), and live automated Numerai pipelines.",
-        ],
-    )
-    y -= 6
-
-    # Section 02
-    y = main_heading(c, "02", "Quantitative Infrastructure & Market Data", y)
-    y = draw_role(
-        c,
-        y,
-        "Spy2Money.com & ResearchLAB",
-        "2024 – Present",
-        "Quantitative Developer & System Architect",
-        [
-            "Built ResearchLAB & Options Analytics Backtester over 100M+ rows with execution-aware accounting (allocations, fees, slippage, NAV, concentration, purged walk-forward, fail-closed OOS promotion gates); primary core lane recorded 81.4% base / 12.7% OOS return with 10.0% MaxDD (simulation, not live P&L).",
-            "Architected high-load market ingestion across 50+ feeds (6M+ rows/day into ClickHouse, DragonflyDB/Redis Streams, PostgreSQL) powering 40 real-time widgets (BTC/ETH crypto options, GEX/Vanna/Charm, darkpool, IV surface) and a remote MCP server for 1,000+ subscribers, doubling throughput at lower cost.",
+            "Built ResearchLAB — an immutable, multi-agent strategy discovery and evaluation OS (PostgreSQL, DuckDB/Parquet, FastAPI, Docker+gVisor, macOS SwiftUI compute client) with purged walk-forward validation and execution-aware accounting over 100M+ options rows (81.4% base / 12.7% OOS return, 10.0% MaxDD on core lane; simulation, not live P&L).",
+            "Architected Spy2Money's real-time ingestion across 50+ feeds (6M+ rows/day into ClickHouse, DragonflyDB/Redis Streams, PostgreSQL), shipping 40 US & crypto (BTC/ETH) options flow, darkpool, and GEX/IV widgets plus a remote OAuth MCP server for 1,000+ subscribers (2× throughput at lower infrastructure cost).",
         ],
         url="https://spy2money.com",
+        link_badge="spy2money.com",
     )
-    y -= 6
+    y -= 4.5
 
-    # Section 03
-    y = main_heading(c, "03", "Production Engineering & Leadership", y)
     y = draw_role(
         c,
         y,
-        "NEiRA AI & QuantChallenges.com",
-        "2024 – Present",
-        "Co-Founder & Tech Lead · Creator of QuantChallenges.com",
+        "Independent Quantitative Research & Algorithmic Trading",
+        "Nov 2020 – Present",
+        "Algorithmic Trading Developer & Systematic Researcher",
         [
-            "Built deterministic LLM/agent evaluation gates and workflow systems at NEiRA AI (~60% manual ops reduction; Python/FastAPI, PostgreSQL, Docker) and created QuantChallenges.com (259+ verified quant competitions, market-making drills, and Kelly/Sharpe tools).",
+            "Public quant competitions (2026): #2 on Quantiacs Q25 Global Leaderboard by account (exdattlee, verified 18 Aug 2026; liquid crypto strategies, lead OOS Sharpe 3.19 vs IS 2.13 at 35d; leaderboard metric, not live P&L), #8 in QRT Challenge Data, #14 in AlphaNova Biweekly (hourly net-of-cost signals), Gold in WorldQuant BRAIN, and live zero-miss Numerai ensembles.",
+            "Systematic crypto & futures trading (2020–Present): designed and operated live delta-neutral (Spot-Long + Perp-Short) and geometric volatility-harvesting grid systems (Python, CCXT REST/WebSocket, vectorbt) with continuous net-delta (Δ), margin buffer, fee-to-carry, and liquidation-distance controls.",
+            "On-chain & DEX microstructure R&D (hyperliquid-quant-defi): built open-source multi-venue perp DEX execution and research tooling covering Avellaneda–Stoikov quoting, Post-Only ALO routing (97.2% maker share on Testnet), cross-DEX / Spot+Perp funding & basis scanners (Hyperliquid, dYdX, Lighter, HyperEVM), and 15m clearinghouse reconciliation.",
+        ],
+        url="https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi",
+    )
+    y -= 5.5
+
+    # Section 02
+    y = main_heading(c, "02", "Ecosystem Products & AI Engineering", y)
+    y = draw_role(
+        c,
+        y,
+        "Quant Challenges & Hedge Fund Atlas",
+        "Jul 2026 – Present",
+        "Founder & Product Engineer",
+        [
+            "Built quantchallenges.com (259+ verified quant competitions, 530+ daily-synced direct ATS quant jobs across 50+ boards, interactive market-making & 80-in-8 drills, Kelly/Sharpe tools) and hedgefundatlas.com (source-linked SEC Form 13F catalog of 260+ institutional managers; Next.js, TypeScript, Cloudflare Workers).",
         ],
         url="https://quantchallenges.com",
+        link_badge="quantchallenges.com",
+    )
+    y -= 3.5
+
+    y = draw_role(
+        c,
+        y,
+        "NEiRA AI",
+        "Jan 2024 – Jul 2026",
+        "Co-Founder & Tech Lead",
+        [
+            "Architected multi-agent workflow automation (neira.sale) with deterministic prompt/model evaluation suites, leakage checks, regression harnesses, and human-in-the-loop routing, reducing manual operational work by ~60% (Python/FastAPI, TypeScript, PostgreSQL/Prisma, Docker, n8n, Dify).",
+        ],
+    )
+    y -= 5.5
+
+    # Section 03
+    y = main_heading(c, "03", "Prior Startup Leadership (3 Exits)", y)
+    y = draw_role(
+        c,
+        y,
+        "AISales / AIDA Finance Bot (Exited 2022)",
+        "Aug 2017 – Feb 2022",
+        "Co-Founder & CTO",
+        [
+            "Co-founded AISales and led 15+ developers building the AIDA conversational fintech platform from zero to exit: 1M+ users across Telegram/WhatsApp/VK, +25–40% ML credit-matching accuracy, 99.9% uptime, 70% latency reduction, and $77K–$100K/mo peak revenue (Python/Go, ClickHouse, Redis/RabbitMQ).",
+        ],
     )
     y -= 4
     y = draw_role(
         c,
         y,
-        "AISales / AIDA Finance Bot · CallProfit",
-        "2015 – 2022",
-        "Technical Co-Founder & CTO (3 Startup Exits incl. AviHost)",
+        "CallProfit (Exited 2017) · AviHost (Exited 2012)",
+        "2007 – 2017",
+        "Co-Founder & CTO",
         [
-            "Led up to 15+ developers building high-availability fintech & analytics platforms in Python, Go (Gin/Twirp), ClickHouse, PostgreSQL, and Redis/RabbitMQ; scaled AIDA to 1M+ users with 99.9% uptime, 70% lower latency, and $77K–$100K/mo peak revenue.",
+            "Built and exited CallProfit (remote call-center IT infrastructure, Bitrix24/Oktell telephony automation, +35% sales conversion, −40% operational cost) and AviHost (shared/VPS hosting provider, Linux/DNS/DB operations).",
         ],
     )
 
-    assert 34 <= y <= 105, f"Main column vertical balance out of target range: y={y}"
+    assert 34 <= y <= 115, f"Main column vertical balance out of target range: y={y}"
     c.save()
     assert OUTPUT.read_bytes().startswith(b"%PDF-"), "PDF generation failed"
     print(f"Generated {OUTPUT} (final y={y:.1f}, side y={y_side:.1f})")

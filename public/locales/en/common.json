@@ -5,10 +5,10 @@
   },
   "menu": {
     "home": "Home",
-    "portfolio": "Systems",
+    "portfolio": "Products",
     "experience": "Experience",
     "contact": "Contact",
-    "services": "Architecture",
+    "services": "Approach",
     "blog": "Blog",
     "social": "Social Networks",
     "resume": "Experience",
@@ -16,11 +16,11 @@
       "open": "Open menu",
       "close": "Close menu"
     },
-    "results": "Benchmarks"
+    "results": "Results"
   },
   "brand": "ROGOZHKIN",
   "footer": {
-    "description": "Quantitative trading systems, DeFi market making & cross-DEX arbitrage, low-latency market data pipelines, and reproducible out-of-sample strategy validation.",
+    "description": "Quantitative research infrastructure, real-time market data platforms, systematic trading models, and high-reliability Python & ML engineering.",
     "navigation": "Navigation",
     "contacts": "Contacts",
     "copyright": "© {{year}} Konstantin Rogozhkin. All rights reserved."
@@ -28,27 +28,27 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Konstantin Rogozhkin",
-    "title": "Quantitative Developer · DeFi & Algorithmic Trader",
+    "title": "Quantitative Developer · System Architect · Founder",
     "subtitle": "Building scalable, high-performance systems with focus on code quality and engineering excellence",
     "description": {
-      "experience": "15+ years building production Python and high-load data systems; systematic crypto trading since 2020. I design and operate Hyperliquid (HyperCore & HyperEVM) market-making, funding/basis arbitrage, and execution engines alongside ResearchLAB, Spy2Money, and top-ranked public OOS models.",
+      "experience": "15+ years in production data, ML, and AI platforms (3 startup exits) and hands-on algorithmic trading since 2020. Creator of Spy2Money, ResearchLAB, and Quant Challenges, focusing on strict out-of-sample validation, execution-aware risk controls, and engineering reliability.",
       "goal": "My personal goal is to earn $1M per year using IT and AI technologies.",
-      "mission": "From L2 orderbook microstructure and post-only ALO execution to purged walk-forward validation, 15-minute clearinghouse reconciliation, and automated drawdown circuit breakers."
+      "mission": "Designing end-to-end systems — from high-load market data ingestion and multi-agent strategy discovery to execution-aware backtesting and live trading infrastructure."
     },
     "buttons": {
-      "contact": "Discuss a trading or quant role",
+      "contact": "Get in touch",
       "portfolio": "Portfolio",
       "resume": "Download CV · PDF (EN)",
-      "evidence": "Inspect live desk & OOS benchmarks"
+      "evidence": "Explore public results & systems"
     },
     "expertise": {
       "title": "Deep Expertise",
       "subtitle": "Production-grade skills in building scalable, reliable systems"
     },
-    "headline": "Systematic strategies, DeFi execution, and reproducible quant infrastructure.",
-    "profileTitle": "Market-structure rigor. Production execution.",
-    "availability": "Open to remote DeFi Trader, Algorithmic Trader, and Quantitative Developer roles (B2B or full-time).",
-    "tags": "Hyperliquid / Market Making / Cross-DEX Arb / Python"
+    "headline": "Reproducible quant systems, real-time market analytics, and systematic strategies.",
+    "profileTitle": "Out-of-sample rigor. Production engineering.",
+    "availability": "Open to remote Quantitative Developer, Quant Researcher, and Systematic / Algorithmic Trading roles, as well as research and product partnerships.",
+    "tags": "Python / Quant Research / Market Data / ML & Distributed Systems"
   },
   "highlights": {
     "title": "Top Achievements",
@@ -250,13 +250,13 @@
     }
   },
   "resume": {
-    "subtitle": "15+ years in Python, distributed systems, and quantitative trading — combining startup CTO execution (3 exits) with systematic DeFi & crypto alpha.",
-    "downloadButton": "Download DeFi & Quant Trader CV · PDF (EN)",
+    "subtitle": "15+ years building data, ML, and trading platforms — combining startup CTO execution (3 exits) with systematic quantitative research.",
+    "downloadButton": "Download CV · PDF (EN)",
     "timeline": {
       "neira": {
-        "period": "Jan 2024 – Present",
-        "position": "Co-Founder & Tech Lead · Creator of QuantChallenges.com",
-        "description": "Architected deterministic evaluation gates and multi-agent workflows at NEiRA AI (~60% manual ops reduction) and built QuantChallenges.com & HedgeFundAtlas.com for the quantitative finance community."
+        "period": "Jan 2024 – Jul 2026",
+        "position": "Co-Founder & Tech Lead",
+        "description": "Co-founded an AI agent and workflow automation platform (neira.sale) with deterministic model evaluation suites, regression harnesses, and human-in-the-loop safeguards, reducing manual operational work by ~60%."
       },
       "aisales": {
         "period": "Aug 2017 – Feb 2022",
@@ -290,13 +290,18 @@
       "spy2money": {
         "period": "Jan 2024 – Present",
         "position": "Quantitative Developer, System Architect & Founder of ResearchLAB",
-        "description": "Architected real-time ingestion across 50+ trading sources (6M+ rows/day into ClickHouse & DragonflyDB), 40 US & BTC/ETH options flow/GEX widgets for 1,000+ subscribers, and ResearchLAB — a reproducible multi-agent strategy discovery OS over 100M+ options rows."
+        "description": "Architect and lead developer of Spy2Money (40 real-time options flow, darkpool, GEX, and crypto options widgets across 50+ feeds / 6M+ rows per day on ClickHouse & DragonflyDB for 1,000+ subscribers) and ResearchLAB (reproducible multi-agent strategy discovery OS over 100M+ options rows)."
       },
       "algotrading": {
-        "company": "Independent Algorithmic Trading & Quant Research",
+        "company": "Independent Quantitative Research & Algorithmic Trading",
         "period": "Nov 2020 – Present",
-        "position": "Algorithmic Trader & Quantitative Researcher",
-        "description": "Operated live Spot-Long + Perp/Futures-Short delta-neutral and volatility-harvesting grid strategies on crypto derivatives (Binance, CCXT REST/WebSocket) with strict net-delta (Δ) and liquidation-distance controls. Public 2026 benchmarks: #2 Quantiacs Q25 (exdattlee, OOS Sharpe 3.19), #8 QRT Challenge Data, #14 AlphaNova Biweekly, Gold WorldQuant BRAIN, and live Numerai ensembles."
+        "position": "Algorithmic Trading Developer & Systematic Researcher",
+        "description": "Public quant competitions (2026): #2 Quantiacs Q25 Global Leaderboard (exdattlee, OOS Sharpe 3.19), #8 QRT Challenge Data, #14 AlphaNova Biweekly, Gold WorldQuant BRAIN, and live Numerai ensembles. Operated live delta-neutral (Spot+Perp) and volatility-harvesting crypto strategies (Python, CCXT) since 2020, plus open-source CEX/DEX microstructure & execution R&D (hyperliquid-quant-defi)."
+      },
+      "quantchallenges": {
+        "period": "Jul 2026 – Present",
+        "position": "Founder & Product Engineer",
+        "description": "Built and operate quantchallenges.com (259+ verified quant competitions, 530+ direct ATS quant jobs, 80-in-8 & market-making drills, Kelly/Sharpe tools) and hedgefundatlas.com (source-linked SEC Form 13F research catalog of 260+ institutional managers)."
       }
     },
     "education": {
@@ -307,8 +312,8 @@
     }
   },
   "contact": {
-    "title": "Let’s discuss trading & quant engineering",
-    "subtitle": "Available for remote DeFi Trader (Hyperliquid / DEX), Algorithmic Trader, and Quantitative Developer opportunities.",
+    "title": "Get in touch",
+    "subtitle": "Open to remote Quantitative Developer, Quant Researcher, and Systematic / Algorithmic Trading roles, as well as research and product collaborations.",
     "info": {
       "title": "Contact Information",
       "email": {
@@ -342,103 +347,103 @@
         "placeholder": "Your message..."
       },
       "submit": "Send Message",
-      "emailHint": "Reach out directly via Telegram (@konstik) or email to discuss strategies, execution infrastructure, or a trading role.",
+      "emailHint": "Message me directly on Telegram (@konstik) or via email to discuss quantitative engineering, research systems, or collaboration.",
       "openEmail": "Send an email"
     }
   },
   "services": {
-    "title": "Strategy & Execution Architecture",
-    "subtitle": "Research, execution, and capital activation remain strictly separated, observable states — weak candidates fail closed.",
+    "title": "Research & Engineering Discipline",
+    "subtitle": "Research, validation, and capital or production deployment remain distinct, auditable stages.",
     "ai_development": {
-      "title": "01 · Discovery & Causal OOS Validation",
-      "description": "Formulate clear economic mechanisms across funding, basis, microstructure, or cross-sectional signals and test net of realistic fill & slippage costs.",
+      "title": "01 · Reproducible Discovery",
+      "description": "Every experiment is anchored to immutable data snapshots, explicit universe definitions, and hash-verified configuration lineage.",
       "features": [
-        "Strict shift(1) causal pipelines & purged walk-forward splits",
-        "Live WebSocket BBO fill-rate & markout cost audits",
-        "500-path Monte Carlo unhedged-leg & slippage stress tests"
+        "Causal feature engineering with strict point-in-time guarantees",
+        "Immutable experiment ledgers in PostgreSQL and DuckDB/Parquet",
+        "Automated screening with orthogonal residual-Sharpe checks"
       ]
     },
     "consulting": {
-      "title": "02 · Maker-First DEX Execution",
-      "description": "Optimize order routing for HyperCore validator mempool priority, maker rebates, rate-limit budgets, and atomic multi-leg safety.",
+      "title": "02 · Execution-Aware Validation",
+      "description": "Evaluate strategies net of realistic fees, spread/queue dynamics, financing rates, turnover, and portfolio concentration.",
       "features": [
-        "Pure Post-Only ALO batches & exact 5-sig-fig tick/lot rounding",
-        "Trade-only EIP-712 agent wallets & schedule_cancel dead-man switch",
-        "$10k/$50k L2 VWAP slippage caps & pre-settlement trap deferral"
+        "Purged walk-forward splits and independent holdout evaluation",
+        "Orderbook BBO queue-fill, slippage, and unhedged-leg stress tests",
+        "Fail-closed promotion rules preventing weak candidates from advancing"
       ]
     },
     "integration": {
-      "title": "03 · Real-Time Risk & Attribution",
-      "description": "Continuous reconciliation, circuit breakers, and deal-level payback accounting before scaling capital.",
+      "title": "03 · Reliable Production Operations",
+      "description": "Run live data, submission, and execution pipelines with continuous reconciliation, health checks, and automated circuit breakers.",
       "features": [
-        "15m clearinghouseState reconciliation & mark-vs-oracle probes",
-        "Automated HWM drawdown flatten kill-switch & leverage caps",
-        "Per-fill VW markout, ADL rank, and fee-churn vs carry telemetry"
+        "Zero-miss automated tournament & market ingestion schedulers",
+        "Continuous state reconciliation and drawdown kill-switches",
+        "End-to-end telemetry via ClickHouse, Prometheus/Grafana, and alerts"
       ]
     }
   },
   "experience": {
-    "title": "Core Trading & Quant Capabilities",
-    "subtitle": "End-to-end ownership from market-microstructure research and signal validation to low-latency Python execution and production risk controls.",
+    "title": "Core Engineering & Quantitative Capabilities",
+    "subtitle": "Bridging systematic alpha research, real-time market data engineering, and production-grade software architecture.",
     "skills": {
       "entrepreneurship": {
-        "title": "DEX Market Making & Microstructure",
-        "description": "Avellaneda–Stoikov quoting, empirical κ arrival-rate calibration, orderbook imbalance microprice tilting, VPIN toxicity widening, and lead-lag toxic-flow cancellation.",
+        "title": "Systematic Strategy Research",
+        "description": "Cross-sectional alpha signals, volatility & carry strategies, purged walk-forward validation, orthogonality constraints, and out-of-sample robustness gates.",
         "items": [
-          "Avellaneda–Stoikov MM",
-          "Post-Only ALO Batches",
-          "L2 OBI & VPIN",
-          "Lead-Lag Protection"
+          "Cross-Sectional Signals",
+          "Purged Walk-Forward",
+          "Portfolio Construction",
+          "OOS & Stress Testing"
         ]
       },
       "product_growth": {
-        "title": "Cross-DEX & Basis Arbitrage",
-        "description": "Delta-neutral funding & basis capture across HyperCore Spot+Perp, 5-DEX perp venues, HIP-3 split-margin builders, CEX×DEX, and Pendle Boros fixed-rate locks.",
+        "title": "Algorithmic Execution & Risk",
+        "description": "Six years operating delta-neutral (Spot+Perp) and grid derivatives strategies, orderbook microstructure modeling (Avellaneda–Stoikov, post-only routing), and automated drawdown controls.",
         "items": [
-          "Spot+Perp Cash & Carry",
-          "5-DEX Funding Arb",
-          "HIP-3 Builder Perps",
-          "Pendle Boros Locks"
+          "Delta-Neutral & Basis",
+          "Orderbook Microstructure",
+          "CCXT & DEX Execution",
+          "Drawdown & Reconciliation"
         ]
       },
       "ai": {
-        "title": "Live Delta-Neutral Risk Management",
-        "description": "Six years operating Spot-Long + Perp-Short and volatility-harvesting grid systems with continuous net-delta (Δ), margin buffer, and liquidation-distance controls.",
-        "items": [
-          "Net Delta (Δ) Control",
-          "5% HWM Kill-Switch",
-          "15m Reconciliation",
-          "Mark vs Oracle Guards"
-        ]
-      },
-      "development": {
-        "title": "Systematic Alpha & OOS Discipline",
-        "description": "Causal feature pipelines, purged walk-forward splits, 500-path Monte Carlo execution stress testing, and fail-closed promotion gates.",
-        "items": [
-          "Purged Walk-Forward",
-          "Residual Sharpe",
-          "Execution Stress MC",
-          "Fail-Closed Gates"
-        ]
-      },
-      "research": {
-        "title": "High-Load Market Data Systems",
-        "description": "Real-time ingestion across 50+ trading feeds (6M+ rows/day) and 100M+ row historical lakes powering sub-second analytics and reproducible backtests.",
+        "title": "High-Load Market Data Platforms",
+        "description": "Real-time ingestion and analytical storage across 50+ trading sources (6M+ rows/day) and 100M+ row historical datasets with low-latency fanout.",
         "items": [
           "ClickHouse & DuckDB",
           "Polars & PyArrow",
           "DragonflyDB / Redis",
-          "Parquet Lineage"
+          "Grafana Observability"
+        ]
+      },
+      "development": {
+        "title": "Applied ML & Research OS",
+        "description": "Tabular ensembles (LightGBM, TabM, Ridge/MLP, PyTorch), multi-agent hypothesis discovery in ResearchLAB, and deterministic evaluation harnesses.",
+        "items": [
+          "LightGBM & PyTorch",
+          "Time-Series Modeling",
+          "Multi-Agent Research OS",
+          "Deterministic Evals"
+        ]
+      },
+      "research": {
+        "title": "Full-Stack Product Engineering",
+        "description": "End-to-end delivery from Python/FastAPI and Go backends to React/Next.js analytics interfaces, native macOS SwiftUI tooling, and OAuth MCP servers.",
+        "items": [
+          "Python 3.11 & FastAPI",
+          "TypeScript & Next.js",
+          "Go Microservices",
+          "Model Context Protocol"
         ]
       },
       "analytics": {
-        "title": "On-Chain & Execution Engineering",
-        "description": "Production Python 3.11 async/WebSocket systems, EIP-712 trade-only agent wallets, raw HyperEVM ABI eth_call & L1Read precompiles, Docker, and Rust/Anchor familiarity.",
+        "title": "Technical Leadership (3 Exits)",
+        "description": "Co-founded and scaled multiple technology companies from zero to exit, leading teams of 15+ engineers with 99.9% uptime and disciplined cost optimization.",
         "items": [
-          "Python Async / WS",
-          "EIP-712 Agent Wallets",
-          "HyperEVM Chain 999",
-          "540+ Pytest Suite"
+          "0→1 System Architecture",
+          "Engineering Management",
+          "99.9% Production SLA",
+          "Performance Profiling"
         ]
       }
     }
@@ -537,13 +542,13 @@
     }
   },
   "portfolio": {
-    "title": "Flagship Trading & Quant Platforms",
-    "description": "Open-source DeFi trading infrastructure, real-time derivatives analytics, and quantitative research ecosystems built from scratch.",
-    "readMore": "Inspect Project",
+    "title": "Products & Research Platforms",
+    "description": "Commercial analytics platforms, quantitative research ecosystems, and open-source trading infrastructure.",
+    "readMore": "Explore Project",
     "projects": {
       "aida": {
         "title": "AIDA Finance Bot (AISales — Exited 2022)",
-        "description": "Co-founded and scaled an ML-driven fintech platform from zero to exit (2022), leading 15+ developers and serving 1M+ users across Telegram, WhatsApp, and VK with 99.9% uptime."
+        "description": "Co-founded and scaled an ML-powered conversational fintech platform from zero to exit (2022), leading 15+ developers and serving 1M+ users across Telegram, WhatsApp, and VK with 99.9% uptime."
       },
       "assistant": {
         "title": "AI Code Assistant",
@@ -566,18 +571,18 @@
       },
       "quant": {
         "title": "Quant Challenges & Hedge Fund Atlas",
-        "description": "Official-source registry of 259+ verified quant trading competitions, 530+ daily-synced direct ATS quant jobs, interactive market-making & 80-in-8 drills, Kelly/Sharpe tools, and SEC Form 13F catalog."
+        "description": "Independent registry of 259+ verified quant competitions, 530+ daily-synced direct ATS quant jobs across 50+ boards, market-making & 80-in-8 interview drills, Kelly/Sharpe tools, and a 260+ manager SEC Form 13F catalog."
       },
       "lab": {
         "title": "Spy2Money & ResearchLAB",
-        "description": "Real-time US & crypto (BTC/ETH) options flow, darkpool, GEX/Vanna/Charm analytics for 1,000+ subscribers (40 widgets, 6M+ rows/day) paired with an execution-aware Research OS over 100M+ options rows."
+        "description": "Real-time US & crypto (BTC/ETH) options flow, darkpool, and GEX/IV analytics platform for 1,000+ subscribers (40 widgets, 50+ sources, 6M+ rows/day) paired with an execution-aware Research OS over 100M+ options rows."
       },
       "hlquant": {
-        "title": "Hyperliquid Quant DeFi",
-        "description": "Multi-strategy HyperCore L1 + HyperEVM + 5-DEX quantitative trading platform: Avellaneda–Stoikov MM, Spot+Perp carry, Cross-DEX/CEX×DEX/HIP-3 arbitrage, Pendle Boros locks, and live Testnet ALO execution."
+        "title": "Multi-Venue Derivatives & DEX Execution R&D",
+        "description": "Open-source quantitative DeFi & perp-DEX research and execution stack (hyperliquid-quant-defi): Avellaneda–Stoikov quoting, Post-Only ALO routing, cross-DEX / Spot+Perp funding & basis scanners, and automated risk reconciliation."
       }
     },
-    "liveDesk": "Open Live Desk"
+    "liveDesk": "Live Telemetry"
   },
   "notFound": {
     "title": "Page not found",
@@ -650,11 +655,11 @@
     }
   },
   "caseStudies": {
-    "details": "Architecture & engineering details",
+    "details": "Architecture & implementation",
     "quant": {
       "role": "Founder & Product Engineer · 2026 – Present",
       "impact": "259+ verified quant competitions, 61 Firm Hubs, and 260+ institutional Form 13F filers.",
-      "detail": "Built automated freshness verification, RFC 5545 .ics calendars, Greenhouse/Ashby/Lever ATS pipelines, interactive market-making simulators, and source-linked SEC filing analytics on Next.js, TypeScript, and Cloudflare Workers."
+      "detail": "Engineered automated rules-freshness gates, RFC 5545 .ics calendars, Greenhouse/Ashby/Lever ATS sync pipelines, interactive market-making simulators, and field-level SEC Form 13F provenance on Next.js, TypeScript, and Cloudflare Workers."
     },
     "aida": {
       "role": "Co-Founder & CTO · Exited 2022",
@@ -662,14 +667,14 @@
       "detail": "Architected Python/Go (Gin/Twirp) microservices, ML credit-offer ranking (+25–40% matching accuracy), ClickHouse conversation telemetry, Redis/RabbitMQ queues, and enterprise deployments including Leads.su and a Tele2 pilot."
     },
     "lab": {
-      "role": "Quantitative Developer & System Architect · 2024 – Present",
+      "role": "Founder, Quantitative Developer & System Architect · 2024 – Present",
       "impact": "1,000+ subscribers, 50+ real-time data sources, 2× platform throughput at lower infrastructure cost.",
-      "detail": "Stack: Python, ClickHouse, DragonflyDB/Redis Streams, DuckDB/Parquet, PostgreSQL, FastAPI, Grafana, and a remote OAuth MCP server (mcp.spy2money.com). Official core options strategy lane recorded 81.4% base / 12.7% OOS return with 10.0% MaxDD (simulation, not live P&L)."
+      "detail": "Stack: Python, ClickHouse, DragonflyDB/Redis Streams, DuckDB/Parquet, PostgreSQL, FastAPI, SwiftUI, Docker+gVisor, Grafana, and a remote OAuth MCP server (mcp.spy2money.com). Core options research lane recorded 81.4% base / 12.7% OOS return with 10.0% MaxDD (simulation, not live P&L)."
     },
     "hlquant": {
-      "role": "Founder & Lead Quant Developer · 2026 – Present",
-      "impact": "44 Python modules, 21 scheduled UTC workers, 540+ unit tests, 97.2% maker share on live Hyperliquid Testnet.",
-      "detail": "Implements pure ALO batch order routing, EIP-712 agent-wallet isolation, HyperEVM Chain 999 L1Read & Uniswap-V3 pool scanners, HLP child-vault delta hedging, whale liquidation-cascade alerts, and an 8-tab React/FastAPI telemetry desk."
+      "role": "Creator & Quantitative Developer · Open-Source R&D",
+      "impact": "44 Python modules, 21 scheduled UTC workers, 540+ unit tests, 97.2% maker share on Testnet.",
+      "detail": "Explores L2 orderbook microstructure, empirical kappa calibration, Spot+Perp and 5-DEX basis/funding spreads (Hyperliquid, dYdX, Lighter, Extended, Paradex, HyperEVM), 60,370-event funding settlement studies, and 15-minute clearinghouse reconciliation."
     }
   },
   "seoCase": {
@@ -692,65 +697,65 @@
     "scope": "GA4 · August 25–September 21, 2026 · all traffic sources. Existing outbound-click tracking includes all external destinations, not only competitions. These are separate metrics, not a cohort funnel; they do not measure registrations or subscriptions."
   },
   "meta": {
-    "title": "Konstantin Rogozhkin — Quantitative Developer & DeFi / Algorithmic Trader",
-    "description": "Quantitative developer and algorithmic trader (15+ years in Python, systematic crypto trading since 2020). Hyperliquid market making, cross-DEX arbitrage, ResearchLAB, Spy2Money, and #2 Quantiacs Q25."
+    "title": "Konstantin Rogozhkin — Quantitative Developer & Systematic Researcher",
+    "description": "Quantitative developer, system architect, and technical founder (3 exits) with 15+ years in Python, ML, and distributed systems. Builder of Spy2Money, ResearchLAB, and Quant Challenges."
   },
   "quantProof": {
-    "title": "Live DeFi trading desk & verified OOS benchmarks",
-    "subtitle": "Multi-strategy Hyperliquid execution infrastructure and public out-of-sample quantitative competition standings — with explicit distinction between live execution, testnet fills, and simulation.",
-    "hl": {
-      "label": "Active Engineering & Live Desk · HyperCore L1 + HyperEVM",
-      "title": "Hyperliquid Quant DeFi",
-      "description": "End-to-end multi-strategy DeFi trading and execution platform across Hyperliquid (HyperCore Spot + Perp, HLP, HIP-3, HyperEVM Chain 999) and cross-venue CEX/DEX feeds, governed by a 9-gate Mainnet Go-Live readiness checklist.",
-      "m1Label": "AS-MM p50 quote latency",
-      "m2Label": "Maker share (Testnet ALO)",
-      "m3Label": "Funding & basis scanner",
-      "m4Label": "Automated pytest checks",
-      "scope": "Scope note: Live order execution runs on Hyperliquid Testnet via a trade-only EIP-712 agent wallet (97.2% maker share, 80.6% ALO fill rate across 269 fills, drift = 0 reconciliation). Mainnet strategies run on live L2 orderbooks in paper/shadow observation until all 9 Mainnet Go-Live gates pass.",
-      "repoLink": "GitHub: hyperliquid-quant-defi",
-      "deskLink": "Open Live Telemetry Desk",
-      "sleevesTitle": "Implemented Strategy & Risk Sleeves",
-      "sleeve1": "Avellaneda–Stoikov v2 Market Making: Mainnet WS κ-calibration (BTC/ETH), Top-5 L2 OBI microprice tilt, Binance lead-lag toxic-flow pull, VPIN widening, pure Post-Only ALO batches.",
-      "sleeve2": "Multi-Venue Arbitrage: HyperCore Spot+Perp cash-and-carry (+HLP sweep), 5-DEX funding/basis (HL × Lighter × Extended × dYdX v4 × Paradex), HIP-3 cross-builder perps, and CEX×DEX.",
-      "sleeve3": "HyperEVM & On-Chain Alpha: Chain 999 L1Read precompiles, HyperSwap/Project X V3 pool dislocations, Pendle Boros fixed-rate funding locks, whale L1 liquidation walls, 60,370-event :00 settlement study.",
-      "sleeve4": "Fail-Closed Risk Engine: 15m clearinghouseState reconciliation, mark-vs-oracle deviation probes, 5% HWM drawdown flatten kill-switch, and schedule_cancel dead-man switch."
-    },
-    "benchmarksTitle": "Public Quantitative Competitions & Out-of-Sample Standings (2026)",
+    "title": "Public benchmarks & production platforms",
+    "subtitle": "Independently verifiable out-of-sample competition standings and high-load market analytics systems running in production.",
+    "benchmarksTitle": "Public Quantitative Competitions & Standings (2026)",
     "benchmarks": {
       "quantiacs": {
         "title": "Quantiacs Q25 Global Leaderboard",
         "meta": "Account: exdattlee · Verified Aug 2026",
         "detail": "Ranked #2 overall by participant account with liquid systematic crypto strategies; lead submission recorded OOS Sharpe 3.19 vs IS 2.13 after 35 days (public leaderboard metric, not live P&L).",
-        "link": "Inspect Quantiacs profile"
+        "link": "View on Quantiacs"
       },
       "qrt": {
         "title": "QRT Challenge Data",
         "meta": "Qube Research & Technologies · Nov 2026",
-        "detail": "Reached #8 leaderboard standing in Qube Research & Technologies financial ML competition.",
+        "detail": "Reached #8 leaderboard standing in Qube Research & Technologies financial machine learning competition.",
         "link": "Challenge Data"
       },
       "alphanova": {
         "title": "AlphaNova Biweekly Season 2",
-        "meta": "Hourly Cross-Sectional Alpha · Nov 2026",
-        "detail": "Ranked #14 in active cross-sectional hourly signal competition (Sharpe net of transaction costs under strict orthogonality gates)."
+        "meta": "Cross-Sectional Signals · Nov 2026",
+        "detail": "Ranked #14 in active cross-sectional hourly signal competition (Sharpe net of transaction costs under orthogonality constraints)."
       },
       "wq": {
         "title": "WorldQuant BRAIN & Numerai",
         "meta": "Gold Tier (12 Alphas) · Live Ensembles",
         "detail": "Reached Gold in WorldQuant BRAIN within first week of submissions (top 20% globally) alongside zero-miss live Numerai Tournament & Signals pipelines (LightGBM + TabM + Ridge/MLP)."
       }
+    },
+    "hl": {
+      "label": "Production Platforms & Research Scale",
+      "title": "Spy2Money, ResearchLAB & Systematic R&D",
+      "description": "Combining commercial market-data products (spy2money.com), reproducible multi-agent alpha discovery (ResearchLAB), and open-source derivatives & orderbook execution tooling.",
+      "m1Label": "Options history rows",
+      "m2Label": "Rows ingested across 50+ feeds",
+      "m3Label": "Platform subscribers",
+      "m4Label": "Prior founder/CTO exits",
+      "scope": "Research, simulation, and live execution metrics are always reported separately: ResearchLAB & leaderboard figures represent simulation/OOS evaluation rather than live P&L.",
+      "repoLink": "Open Spy2Money",
+      "deskLink": "Open Quant Challenges",
+      "sleevesTitle": "Core Systems & Active Workstreams",
+      "sleeve1": "ResearchLAB & Compute Network: immutable PostgreSQL/DuckDB experiment lineage, purged walk-forward, Prospective Judge, and isolated Docker+gVisor compute nodes.",
+      "sleeve2": "Spy2Money Real-Time Analytics: 40 US & crypto (BTC/ETH) options flow, darkpool, and dealer GEX/IV widgets plus a remote OAuth MCP server (mcp.spy2money.com).",
+      "sleeve3": "Systematic Derivatives & DEX Microstructure: delta-neutral Spot+Perp & grid strategies since 2020, plus open-source CEX/DEX market-making and basis/funding research.",
+      "sleeve4": "Quant Community Ecosystem: QuantChallenges.com (259+ verified competitions, 530+ direct ATS jobs) and HedgeFundAtlas.com (260+ SEC Form 13F institutional filers)."
     }
   },
   "quantCase": {
-    "title": "Execution case study: why live BBO queue realism beats idealized backtests",
-    "problemLabel": "Market-structure problem",
-    "problem": "Hourly cross-sectional altcoin alphas on DEX perps often look profitable at theoretical 1.5 bps maker fees, but suffer adverse selection, partial post-only fills, and pre-settlement funding unwind traps.",
-    "actionLabel": "Empirical audit built",
-    "action": "Recorded live Hyperliquid WebSocket BBO/L2 streams to measure queue-aware ALO fill rates and +5s/+30s/+60s markouts, plus a 52-day OOS study across 60,370 hourly :00 UTC funding settlements.",
-    "resultLabel": "Observed microstructure finding",
-    "result": "Measured 55% ALO fill rate and ~5.0 bps effective execution cost on thin altcoins, and quantified -5.85 bps naive 5m pre-settlement unwind losses when APR <= -25%.",
-    "nextLabel": "Engineering response",
-    "next": "Demoted the high-turnover altcoin metamodel to observation-only at 5.0 bps, added :55 UTC pre-settlement deferral guards, and focused capital sleeves on persistent carry, L2 VWAP-gated cross-DEX spreads, and calibrated AS market making.",
-    "scope": "All research artifacts, SHA-256 manifests, and 540+ unit tests are inspectable in KonstantinRogozhkin/hyperliquid-quant-defi."
+    "title": "Engineering note: why execution-aware validation matters more than raw backtest Sharpe",
+    "problemLabel": "The overfitting & friction gap",
+    "problem": "Signals across options, equities, and crypto derivatives frequently look strong under frictionless midpoint assumptions, yet decay rapidly once realistic spreads, partial maker fills, funding timing, and concentration limits are applied.",
+    "actionLabel": "How I structure validation",
+    "action": "Across ResearchLAB and derivatives R&D, every candidate goes through strict shift(1) causal pipelines, purged walk-forward / untouched holdout splits, empirical orderbook BBO fill-rate & slippage audits, and Monte Carlo execution-delay stress tests.",
+    "resultLabel": "Practical impact",
+    "result": "High-turnover signals that fail net-of-cost or queue-fill realism are automatically demoted to observation-only, keeping live pipelines focused on durable edge with bounded drawdown and explicit reconciliation.",
+    "nextLabel": "Continuous iteration",
+    "next": "Expanding cross-market feature libraries, orthogonal residual-Sharpe combiners, and automated post-trade markout attribution.",
+    "scope": "Applied consistently across options backtesting (100M+ rows), cross-sectional ML tournaments, and CEX/DEX derivatives execution."
   }
 }
