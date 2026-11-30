@@ -296,7 +296,7 @@
         "company": "Independent Quantitative Research & Algorithmic Trading",
         "period": "Nov 2020 – Present",
         "position": "Algorithmic Trading Developer & Systematic Researcher",
-        "description": "Public quant competitions (2026): #2 Quantiacs Q25 Global Leaderboard (exdattlee, OOS Sharpe 3.19), #8 QRT Challenge Data, #14 AlphaNova Biweekly, Gold WorldQuant BRAIN, and live Numerai ensembles. Operated live delta-neutral (Spot+Perp) and volatility-harvesting crypto strategies (Python, CCXT) since 2020, plus open-source CEX/DEX microstructure & execution R&D (hyperliquid-quant-defi)."
+        "description": "Public quant competitions (2026): #2 Quantiacs Q25 Global Leaderboard (exdattlee, OOS Sharpe 3.19), #8 QRT Challenge Data, #14 AlphaNova Biweekly, Gold WorldQuant BRAIN, and live Numerai ensembles. Operated live delta-neutral (Spot+Perp) and volatility-harvesting crypto strategies (Python, CCXT) since 2020, plus open-source CEX/DEX microstructure & execution R&D (hl.rogozhkin.com · github.com/KonstantinRogozhkin/hyperliquid-quant-defi)."
       },
       "quantchallenges": {
         "period": "Jul 2026 – Present",
@@ -579,10 +579,11 @@
       },
       "hlquant": {
         "title": "Multi-Venue Derivatives & DEX Execution R&D",
-        "description": "Open-source quantitative DeFi & perp-DEX research and execution stack (hyperliquid-quant-defi): Avellaneda–Stoikov quoting, Post-Only ALO routing, cross-DEX / Spot+Perp funding & basis scanners, and automated risk reconciliation."
+        "description": "Open-source quantitative DeFi & perp-DEX research and execution stack (hl.rogozhkin.com · github.com/KonstantinRogozhkin/hyperliquid-quant-defi): Avellaneda–Stoikov quoting, Post-Only ALO routing, cross-DEX / Spot+Perp funding & basis scanners, and automated risk reconciliation."
       }
     },
-    "liveDesk": "Live Telemetry"
+    "liveDesk": "Live Telemetry (hl.rogozhkin.com)",
+    "sourceCode": "GitHub (Source Code)"
   },
   "notFound": {
     "title": "Page not found",

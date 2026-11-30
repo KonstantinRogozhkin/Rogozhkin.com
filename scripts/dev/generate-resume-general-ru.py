@@ -52,6 +52,15 @@ def wrap(value: str, font: str, size: float, width: float) -> list[str]:
     return lines
 
 
+INLINE_LINKS = {
+    "hl.rogozhkin.com": "https://hl.rogozhkin.com/",
+    "github.com/KonstantinRogozhkin/hyperliquid-quant-defi": "https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi",
+    "quantchallenges.com": "https://quantchallenges.com/",
+    "hedgefundatlas.com": "https://hedgefundatlas.com/",
+    "neira.sale": "https://neira.sale/",
+}
+
+
 def draw_text(
     c: canvas.Canvas,
     value: str,
@@ -67,6 +76,12 @@ def draw_text(
     c.setFillColor(color)
     for line in wrap(value, font, size, width):
         c.drawString(x, y, line)
+        for token, url in INLINE_LINKS.items():
+            idx = line.find(token)
+            if idx != -1:
+                x0 = x + stringWidth(line[:idx], font, size)
+                x1 = x0 + stringWidth(token, font, size)
+                c.linkURL(url, (x0, y - 2, x1, y + size), relative=0)
         y -= leading
     return y
 
@@ -358,7 +373,7 @@ def main() -> None:
         [
             "Публичные квант-соревнования (2026): №2 на Quantiacs Q25 Global Leaderboard по аккаунту (exdattlee, проверено 18.08.2026; ликвидные криптостратегии, OOS Sharpe 3,19 против IS 2,13 за 35 дн.; метрика лидерборда, не live P&L), №8 в QRT Challenge Data, №14 в AlphaNova Biweekly (часовые сигналы за вычетом издержек), Gold в WorldQuant BRAIN, live-ансамбли Numerai.",
             "Систематические крипто- и фьючерсные стратегии (2020 — н.в.): спроектировал и вёл live дельта-нейтральные (Spot-Long + Perp-Short) и волатильностные сеточные системы (Python, CCXT REST/WebSocket, vectorbt) с непрерывным контролем чистой дельты (Δ), маржинального запаса и дистанции до ликвидации.",
-            "On-chain и DEX-микроструктура (hyperliquid-quant-defi): развиваю открытый мультибиржевой стек для перп-DEX — котирование Avellaneda–Stoikov, Post-Only ALO-исполнение (97,2% maker share в Testnet), сканеры фандинга/базиса (Hyperliquid, dYdX, Lighter, HyperEVM) и 15-минутную сверку клиринга.",
+            "On-chain и DEX-микроструктура (hl.rogozhkin.com · github.com/KonstantinRogozhkin/hyperliquid-quant-defi): открытый мультибиржевой стек для перп-DEX — котирование Avellaneda–Stoikov, Post-Only ALO-исполнение (97,2% maker share в Testnet), сканеры фандинга/базиса (Hyperliquid, dYdX, Lighter, HyperEVM) и 15-минутная сверка клиринга.",
         ],
         url="https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi",
     )

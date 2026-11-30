@@ -30,7 +30,8 @@ export const Portfolio = () => {
       impact: t('caseStudies.hlquant.impact'),
       detail: t('caseStudies.hlquant.detail'),
       href: 'https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi',
-      secondaryHref: 'https://hl-quant.95-217-163-111.sslip.io/',
+      primaryLabel: t('portfolio.sourceCode'),
+      secondaryHref: 'https://hl.rogozhkin.com/',
       secondaryLabel: t('portfolio.liveDesk'),
     },
     {
@@ -70,7 +71,7 @@ export const Portfolio = () => {
             </details>
             <div className="mt-auto pt-6 flex flex-wrap gap-5">
               <a href={project.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                {t('portfolio.readMore')} ↗
+                {project.primaryLabel || t('portfolio.readMore')} ↗
               </a>
               {project.secondaryHref && project.secondaryLabel && (
                 <a

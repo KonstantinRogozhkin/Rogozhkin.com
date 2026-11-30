@@ -299,7 +299,7 @@
         "company": "Независимые квант-исследования и алготрейдинг",
         "period": "Ноябрь 2020 — н.в.",
         "position": "Разработчик алгоритмических систем и систематический исследователь",
-        "description": "Публичные результаты (2026): №2 Quantiacs Q25 Global Leaderboard (exdattlee, OOS Sharpe 3,19), №8 QRT Challenge Data, №14 AlphaNova Biweekly, Gold WorldQuant BRAIN и live-ансамбли Numerai. С 2020 года разрабатываю и веду live дельта-нейтральные (Spot+Perp) и волатильностные криптостратегии (Python, CCXT), а также открытый R&D по микроструктуре и исполнению на перп-DEX (hyperliquid-quant-defi)."
+        "description": "Публичные результаты (2026): №2 Quantiacs Q25 Global Leaderboard (exdattlee, OOS Sharpe 3,19), №8 QRT Challenge Data, №14 AlphaNova Biweekly, Gold WorldQuant BRAIN и live-ансамбли Numerai. С 2020 года разрабатываю и веду live дельта-нейтральные (Spot+Perp) и волатильностные криптостратегии (Python, CCXT), а также открытый R&D по микроструктуре и исполнению на перп-DEX (hl.rogozhkin.com · github.com/KonstantinRogozhkin/hyperliquid-quant-defi)."
       },
       "quantchallenges": {
         "period": "Июль 2026 — н.в.",
@@ -582,10 +582,11 @@
       },
       "hlquant": {
         "title": "Мультибиржевые деривативы и DEX-исполнение (R&D)",
-        "description": "Открытый исследовательский и execution-стек для перп-DEX (hyperliquid-quant-defi): котирование Avellaneda–Stoikov, Post-Only ALO-маршрутизация, сканеры фандинга/базиса на CEX/DEX и автоматическая сверка рисков."
+        "description": "Открытый исследовательский и execution-стек для перп-DEX (hl.rogozhkin.com · github.com/KonstantinRogozhkin/hyperliquid-quant-defi): котирование Avellaneda–Stoikov, Post-Only ALO-маршрутизация, сканеры фандинга/базиса на CEX/DEX и автоматическая сверка рисков."
       }
     },
-    "liveDesk": "Live-телеметрия"
+    "liveDesk": "Live-телеметрия (hl.rogozhkin.com)",
+    "sourceCode": "GitHub (исходный код)"
   },
   "notFound": {
     "title": "Страница не найдена",

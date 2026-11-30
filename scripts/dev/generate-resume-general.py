@@ -52,6 +52,15 @@ def wrap(value: str, font: str, size: float, width: float) -> list[str]:
     return lines
 
 
+INLINE_LINKS = {
+    "hl.rogozhkin.com": "https://hl.rogozhkin.com/",
+    "github.com/KonstantinRogozhkin/hyperliquid-quant-defi": "https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi",
+    "quantchallenges.com": "https://quantchallenges.com/",
+    "hedgefundatlas.com": "https://hedgefundatlas.com/",
+    "neira.sale": "https://neira.sale/",
+}
+
+
 def draw_text(
     c: canvas.Canvas,
     value: str,
@@ -67,6 +76,12 @@ def draw_text(
     c.setFillColor(color)
     for line in wrap(value, font, size, width):
         c.drawString(x, y, line)
+        for token, url in INLINE_LINKS.items():
+            idx = line.find(token)
+            if idx != -1:
+                x0 = x + stringWidth(line[:idx], font, size)
+                x1 = x0 + stringWidth(token, font, size)
+                c.linkURL(url, (x0, y - 2, x1, y + size), relative=0)
         y -= leading
     return y
 
@@ -358,7 +373,7 @@ def main() -> None:
         [
             "Public quant competitions (2026): #2 on Quantiacs Q25 Global Leaderboard by account (exdattlee, verified 18 Aug 2026; liquid crypto strategies, lead OOS Sharpe 3.19 vs IS 2.13 at 35d; leaderboard metric, not live P&L), #8 in QRT Challenge Data, #14 in AlphaNova Biweekly (hourly net-of-cost signals), Gold in WorldQuant BRAIN, and live zero-miss Numerai ensembles.",
             "Systematic crypto & futures trading (2020–Present): designed and operated live delta-neutral (Spot-Long + Perp-Short) and geometric volatility-harvesting grid systems (Python, CCXT REST/WebSocket, vectorbt) with continuous net-delta (Δ), margin buffer, fee-to-carry, and liquidation-distance controls.",
-            "On-chain & DEX microstructure R&D (hyperliquid-quant-defi): built open-source multi-venue perp DEX execution and research tooling covering Avellaneda–Stoikov quoting, Post-Only ALO routing (97.2% maker share on Testnet), cross-DEX / Spot+Perp funding & basis scanners (Hyperliquid, dYdX, Lighter, HyperEVM), and 15m clearinghouse reconciliation.",
+            "On-chain & DEX microstructure R&D (hl.rogozhkin.com · github.com/KonstantinRogozhkin/hyperliquid-quant-defi): open-source multi-venue perp DEX stack covering Avellaneda–Stoikov quoting, Post-Only ALO routing (97.2% maker share on Testnet), cross-DEX / Spot+Perp funding & basis scanners (Hyperliquid, dYdX, Lighter, HyperEVM), and 15m clearinghouse reconciliation.",
         ],
         url="https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi",
     )
