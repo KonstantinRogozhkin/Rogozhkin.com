@@ -5,8 +5,9 @@ import { cn } from '@/shared/lib/utils';
 
 export const Hero = () => {
   const { theme } = useTheme();
-  const { t } = useLocale();
+  const { t, currentLanguage } = useLocale();
   const isDark = theme === 'dark';
+  const resumeHref = currentLanguage === 'ru' ? '/resume-defi-trader-ru.pdf' : '/resume-defi-trader.pdf';
 
   return (
     <Section id="hero" className="relative overflow-hidden" containerClassName="relative z-10">
@@ -22,11 +23,22 @@ export const Hero = () => {
             {t('hero.description.experience')}
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
-            <a href="#contact" className={cn('rounded-lg px-6 py-3 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4', isDark ? 'bg-cyan-300 text-slate-950 hover:bg-cyan-200' : 'bg-indigo-600 text-white hover:bg-indigo-700')}>
+            <a
+              href="#contact"
+              className={cn(
+                'rounded-lg px-6 py-3 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+                isDark ? 'bg-cyan-300 text-slate-950 hover:bg-cyan-200' : 'bg-indigo-600 text-white hover:bg-indigo-700',
+              )}
+            >
               {t('hero.buttons.contact')}
             </a>
-            <a href="/resume-quantiacs.pdf" className="rounded-lg px-6 py-3 border border-current font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-              {t('hero.buttons.resume')}
+            <a
+              href={resumeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg px-6 py-3 border border-current font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              {t('hero.buttons.resume')} ↗
             </a>
           </div>
           <a href="#highlights" className={cn('inline-block mt-5 underline underline-offset-4', isDark ? 'text-cyan-300' : 'text-indigo-700')}>
@@ -35,11 +47,18 @@ export const Hero = () => {
           <p className="text-sm mt-8 max-w-xl opacity-75">{t('hero.availability')}</p>
         </div>
         <figure className={cn('rounded-2xl overflow-hidden border', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
-          <img src="/main-photo.png" alt={t('hero.name')} width={1176} height={1218} fetchPriority="high" className="w-full aspect-[5/4] object-cover object-[center_35%]" />
+          <img
+            src="/main-photo.png"
+            alt={t('hero.name')}
+            width={1176}
+            height={1218}
+            fetchPriority="high"
+            className="w-full aspect-[5/4] object-cover object-[center_35%]"
+          />
           <figcaption className="p-6">
             <p className="font-semibold text-lg">{t('hero.profileTitle')}</p>
             <p className="mt-2 text-sm leading-relaxed opacity-80">{t('hero.description.mission')}</p>
-            <p className="mt-4 pt-4 border-t border-current/20 font-mono text-xs">SEO / AI discovery / Chatbots / Product</p>
+            <p className="mt-4 pt-4 border-t border-current/20 font-mono text-xs">{t('hero.tags')}</p>
           </figcaption>
         </figure>
       </div>

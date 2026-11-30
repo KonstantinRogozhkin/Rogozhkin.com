@@ -208,7 +208,7 @@ export const Contact: FC = () => {
                     </motion.a>
 
                     <motion.a 
-                      href="https://www.linkedin.com/in/konstantinrogozhkin" 
+                      href="https://www.linkedin.com/in/konstantin-rogozhkin/" 
                       target="_blank"
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.02, y: -2 }}

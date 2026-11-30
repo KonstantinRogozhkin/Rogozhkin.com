@@ -7,64 +7,194 @@ export const TopAchievements = () => {
   const { theme } = useTheme();
   const { t } = useLocale();
   const isDark = theme === 'dark';
-  const proof = [
-    { metric: t('growthProof.ai.metric'), title: t('growthProof.ai.title'), description: t('growthProof.ai.description'), href: '/quantchallenges-ai-search.png', link: t('growthProof.ai.link') },
+
+  const benchmarks = [
+    {
+      rank: '#2',
+      title: t('quantProof.benchmarks.quantiacs.title'),
+      meta: t('quantProof.benchmarks.quantiacs.meta'),
+      detail: t('quantProof.benchmarks.quantiacs.detail'),
+      href: 'https://quantiacs.com/statistic/20595101',
+      linkLabel: t('quantProof.benchmarks.quantiacs.link'),
+    },
+    {
+      rank: '#8',
+      title: t('quantProof.benchmarks.qrt.title'),
+      meta: t('quantProof.benchmarks.qrt.meta'),
+      detail: t('quantProof.benchmarks.qrt.detail'),
+      href: 'https://challengedata.ens.fr/',
+      linkLabel: t('quantProof.benchmarks.qrt.link'),
+    },
+    {
+      rank: '#14',
+      title: t('quantProof.benchmarks.alphanova.title'),
+      meta: t('quantProof.benchmarks.alphanova.meta'),
+      detail: t('quantProof.benchmarks.alphanova.detail'),
+    },
+    {
+      rank: 'Gold',
+      title: t('quantProof.benchmarks.wq.title'),
+      meta: t('quantProof.benchmarks.wq.meta'),
+      detail: t('quantProof.benchmarks.wq.detail'),
+    },
   ];
 
   return (
     <Section id="highlights">
       <div className="relative z-10">
-        <h2 className="font-heading text-3xl md:text-4xl">{t('growthProof.title')}</h2>
-        <p className="mt-4 max-w-3xl opacity-80">{t('growthProof.subtitle')}</p>
-        <article className={cn('mt-10 rounded-2xl border overflow-hidden grid lg:grid-cols-2', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
+        <h2 className="font-heading text-3xl md:text-4xl">{t('quantProof.title')}</h2>
+        <p className="mt-4 max-w-3xl opacity-80">{t('quantProof.subtitle')}</p>
+
+        {/* Flagship Hyperliquid Quant DeFi Desk */}
+        <article
+          className={cn(
+            'mt-10 rounded-2xl border overflow-hidden grid lg:grid-cols-[1.25fr_1fr]',
+            isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white',
+          )}
+        >
           <div className="p-6 md:p-10">
-            <p className={cn('font-mono text-xs uppercase tracking-wider', isDark ? 'text-cyan-300' : 'text-indigo-700')}>{t('growthProof.seo.label')}</p>
-            <h3 className="text-2xl font-semibold mt-4">Quant Challenges</h3>
-            <p className="mt-4 leading-relaxed opacity-80">{t('growthProof.seo.description')}</p>
-            <dl className="grid grid-cols-2 gap-6 my-8">
-              <div><dt className="text-sm opacity-75">{t('growthProof.seo.clickLabel')}</dt><dd className="text-4xl font-semibold mt-2">318</dd></div>
-              <div><dt className="text-sm opacity-75">{t('growthProof.seo.impressionLabel')}</dt><dd className="text-4xl font-semibold mt-2">12.3K</dd></div>
+            <p className={cn('font-mono text-xs uppercase tracking-wider', isDark ? 'text-cyan-300' : 'text-indigo-700')}>
+              {t('quantProof.hl.label')}
+            </p>
+            <h3 className="text-2xl md:text-3xl font-semibold mt-3">{t('quantProof.hl.title')}</h3>
+            <p className="mt-4 leading-relaxed opacity-85">{t('quantProof.hl.description')}</p>
+
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-5 my-8">
+              <div>
+                <dt className="text-xs opacity-75">{t('quantProof.hl.m1Label')}</dt>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">5.6 µs</dd>
+              </div>
+              <div>
+                <dt className="text-xs opacity-75">{t('quantProof.hl.m2Label')}</dt>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">97.2%</dd>
+              </div>
+              <div>
+                <dt className="text-xs opacity-75">{t('quantProof.hl.m3Label')}</dt>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">5-DEX</dd>
+              </div>
+              <div>
+                <dt className="text-xs opacity-75">{t('quantProof.hl.m4Label')}</dt>
+                <dd className="text-2xl md:text-3xl font-semibold mt-1 font-mono">540+</dd>
+              </div>
             </dl>
-            <p className="text-xs opacity-70">{t('growthProof.seo.period')}</p>
-            <p className="mt-4 text-sm leading-relaxed">{t('growthProof.seo.goal')}</p>
-            <a href="https://quantchallenges.com/" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 underline underline-offset-4">{t('growthProof.seo.link')} ↗</a>
+
+            <p className="text-xs leading-relaxed opacity-70">{t('quantProof.hl.scope')}</p>
+
+            <div className="flex flex-wrap gap-5 mt-6">
+              <a
+                href="https://github.com/KonstantinRogozhkin/hyperliquid-quant-defi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn('font-medium underline underline-offset-4', isDark ? 'text-cyan-300' : 'text-indigo-700')}
+              >
+                {t('quantProof.hl.repoLink')} ↗
+              </a>
+              <a
+                href="https://hl-quant.95-217-163-111.sslip.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium underline underline-offset-4 opacity-90 hover:opacity-100"
+              >
+                {t('quantProof.hl.deskLink')} ↗
+              </a>
+            </div>
           </div>
-          <figure className={cn('p-5 md:p-8 flex flex-col justify-center', isDark ? 'bg-slate-800' : 'bg-slate-100')}>
-            <a href="/quantchallenges-search-insights.png" target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-              <img src="/quantchallenges-search-insights.png" alt={t('growthProof.seo.imageAlt')} loading="lazy" width={1518} height={1490} className="w-full h-auto" />
-            </a>
-            <figcaption className="text-xs mt-4 opacity-75">{t('growthProof.seo.caption')}</figcaption>
-          </figure>
+
+          <div className={cn('p-6 md:p-8 flex flex-col justify-between', isDark ? 'bg-slate-800/70' : 'bg-slate-50')}>
+            <div>
+              <p className={cn('font-mono text-xs uppercase tracking-wider', isDark ? 'text-cyan-300' : 'text-indigo-700')}>
+                {t('quantProof.hl.sleevesTitle')}
+              </p>
+              <ul className="mt-4 space-y-3 text-sm leading-relaxed">
+                <li className="flex gap-2.5">
+                  <span className={cn('font-mono shrink-0', isDark ? 'text-cyan-400' : 'text-indigo-600')}>01</span>
+                  <span>{t('quantProof.hl.sleeve1')}</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span className={cn('font-mono shrink-0', isDark ? 'text-cyan-400' : 'text-indigo-600')}>02</span>
+                  <span>{t('quantProof.hl.sleeve2')}</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span className={cn('font-mono shrink-0', isDark ? 'text-cyan-400' : 'text-indigo-600')}>03</span>
+                  <span>{t('quantProof.hl.sleeve3')}</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span className={cn('font-mono shrink-0', isDark ? 'text-cyan-400' : 'text-indigo-600')}>04</span>
+                  <span>{t('quantProof.hl.sleeve4')}</span>
+                </li>
+              </ul>
+            </div>
+            <p className="mt-6 pt-4 border-t border-current/15 font-mono text-xs opacity-75">
+              Python 3.11 · hyperliquid-python-sdk · EIP-712 · HyperEVM Chain 999 · Polars · FastAPI
+            </p>
+          </div>
         </article>
-        <section aria-labelledby="journey-title" className={cn('mt-6 rounded-2xl border p-6 md:p-8', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
-          <h3 id="journey-title" className="text-xl font-semibold">{t('growthJourney.title')}</h3>
-          <dl className="grid sm:grid-cols-3 gap-6 mt-6">
-            <div><dt className="text-sm opacity-80">{t('growthJourney.outbound')}</dt><dd className="text-3xl font-semibold mt-2">536</dd></div>
-            <div><dt className="text-sm opacity-80">{t('growthJourney.people')}</dt><dd className="text-3xl font-semibold mt-2">183</dd></div>
-            <div><dt className="text-sm opacity-80">{t('growthJourney.returning')}</dt><dd className="text-3xl font-semibold mt-2">106</dd></div>
-          </dl>
-          <p className="text-sm mt-6 opacity-80">{t('growthJourney.scope')}</p>
+
+        {/* Public Out-of-Sample Quant Competition Benchmarks */}
+        <section aria-labelledby="benchmarks-title" className="mt-8">
+          <h3 id="benchmarks-title" className="text-xl font-semibold">
+            {t('quantProof.benchmarksTitle')}
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+            {benchmarks.map((item) => (
+              <article
+                key={item.title}
+                className={cn(
+                  'rounded-2xl border p-6 flex flex-col',
+                  isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white',
+                )}
+              >
+                <p className={cn('font-mono text-3xl font-bold', isDark ? 'text-cyan-300' : 'text-indigo-600')}>
+                  {item.rank}
+                </p>
+                <h4 className="text-lg font-semibold mt-3">{item.title}</h4>
+                <p className="font-mono text-xs opacity-70 mt-1">{item.meta}</p>
+                <p className="mt-3 text-sm leading-relaxed opacity-85 flex-1">{item.detail}</p>
+                {item.href && item.linkLabel && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-4 text-sm underline underline-offset-4"
+                  >
+                    {item.linkLabel} ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
         </section>
-        <details className={cn('mt-6 rounded-2xl border p-6 md:p-8', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
-          <summary className="cursor-pointer text-xl font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t('seoCase.title')}</summary>
+
+        {/* Expandable Microstructure & Execution Discipline Note */}
+        <details
+          className={cn(
+            'mt-6 rounded-2xl border p-6 md:p-8',
+            isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white',
+          )}
+        >
+          <summary className="cursor-pointer text-xl font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+            {t('quantCase.title')}
+          </summary>
           <dl className="grid md:grid-cols-2 gap-6 mt-6">
-            <div><dt className="font-semibold">{t('seoCase.problemLabel')}</dt><dd className="mt-2 leading-relaxed opacity-80">{t('seoCase.problem')}</dd></div>
-            <div><dt className="font-semibold">{t('seoCase.actionLabel')}</dt><dd className="mt-2 leading-relaxed opacity-80">{t('seoCase.action')}</dd></div>
-            <div><dt className="font-semibold">{t('seoCase.resultLabel')}</dt><dd className="mt-2 leading-relaxed opacity-80">{t('seoCase.result')}</dd></div>
-            <div><dt className="font-semibold">{t('seoCase.nextLabel')}</dt><dd className="mt-2 leading-relaxed opacity-80">{t('seoCase.next')}</dd></div>
+            <div>
+              <dt className="font-semibold">{t('quantCase.problemLabel')}</dt>
+              <dd className="mt-2 leading-relaxed opacity-80">{t('quantCase.problem')}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">{t('quantCase.actionLabel')}</dt>
+              <dd className="mt-2 leading-relaxed opacity-80">{t('quantCase.action')}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">{t('quantCase.resultLabel')}</dt>
+              <dd className="mt-2 leading-relaxed opacity-80">{t('quantCase.result')}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">{t('quantCase.nextLabel')}</dt>
+              <dd className="mt-2 leading-relaxed opacity-80">{t('quantCase.next')}</dd>
+            </div>
           </dl>
-          <p className="mt-6 text-sm opacity-75">{t('seoCase.scope')}</p>
+          <p className="mt-6 text-sm opacity-75">{t('quantCase.scope')}</p>
         </details>
-        <div className="mt-6">
-          {proof.map(item => (
-            <article key={item.href} className={cn('rounded-2xl border p-6 md:p-8', isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white')}>
-              <p className={cn('font-mono text-sm', isDark ? 'text-cyan-300' : 'text-indigo-700')}>{item.metric}</p>
-              <h3 className="text-xl font-semibold mt-3">{item.title}</h3>
-              <p className="mt-3 leading-relaxed opacity-80">{item.description}</p>
-              <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-block mt-5 underline underline-offset-4">{item.link} ↗</a>
-            </article>
-          ))}
-        </div>
       </div>
     </Section>
   );

@@ -6,9 +6,6 @@ export interface BaseLayoutProps {
   children: ReactNode;
   header?: ReactNode;
   footer?: ReactNode;
-  /**
-   * Дополнительные классы для main
-   */
   mainClassName?: string;
 }
 
@@ -21,21 +18,13 @@ export const BaseLayout: FC<BaseLayoutProps> = ({
 }) => {
   return (
     <div className={cn('min-h-screen flex flex-col', className)}>
-      {header && (
-        <header className="flex-none">
-          {header}
-        </header>
-      )}
-      
+      {header && <div className="flex-none">{header}</div>}
+
       <main className={cn('flex-1', mainClassName)}>
         {children}
       </main>
 
-      {footer && (
-        <footer className="flex-none">
-          {footer}
-        </footer>
-      )}
+      {footer && <div className="flex-none">{footer}</div>}
     </div>
   );
-}; 
+};

@@ -2,6 +2,7 @@ import { FC, ReactNode, useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { getThemeStyles } from '@/shared/lib/utils';
 import { useTheme } from '@/entities/theme';
+import { useLocale } from '@/entities/locale';
 import { Footer } from '@/widgets/Footer';
 import { DesktopHeader } from '@/widgets/Header/ui/DesktopHeader';
 import { BaseLayout } from '@/shared/ui/layouts';
@@ -13,6 +14,7 @@ interface MainLayoutProps {
 export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { theme } = useTheme();
+  const { t, currentLanguage } = useLocale();
   const isDark = theme === 'dark';
   const themeStyles = getThemeStyles(isDark);
 
@@ -26,6 +28,15 @@ export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = currentLanguage;
+    document.title = t('meta.title');
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+      desc.setAttribute('content', t('meta.description'));
+    }
+  }, [currentLanguage, t]);
 
   return (
     <BaseLayout
@@ -55,4 +66,4 @@ export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
       {children || <Outlet />}
     </BaseLayout>
   );
-}; 
+};

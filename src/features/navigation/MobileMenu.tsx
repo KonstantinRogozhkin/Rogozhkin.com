@@ -123,7 +123,7 @@ export const MobileMenu: FC = () => {
                 </a>
 
                 <a
-                  href="https://www.linkedin.com/in/konstantinrogozhkin/"
+                  href="https://www.linkedin.com/in/konstantin-rogozhkin/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 p-2 text-sm bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"

@@ -5,9 +5,10 @@ import { useLocale } from '@/entities/locale';
 import { Container } from '@/shared/ui/layouts';
 
 const navItems = [
-  { href: '/#experience', label: 'menu.experience' },
-  { href: '/#portfolio', label: 'menu.portfolio' },
+  { href: '/#highlights', label: 'menu.results' },
   { href: '/#services', label: 'menu.services' },
+  { href: '/#portfolio', label: 'menu.portfolio' },
+  { href: '/#resume', label: 'menu.resume' },
   { href: '/#contact', label: 'menu.contact' }
 ];
 
@@ -20,7 +21,7 @@ const socialLinks = [
     )
   },
   { 
-    href: 'https://linkedin.com/in/KonstantinRogozhkin', 
+    href: 'https://www.linkedin.com/in/konstantin-rogozhkin/', 
     label: 'contact.social.linkedin',
     icon: (
       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -182,22 +183,19 @@ export const Footer: FC = () => {
                 </div>
                 {t('contact.info.email.value')}
               </a>
-              <a 
-                href="https://www.google.com/maps/place/Mar+del+Plata,+Buenos+Aires,+Argentina"
-                target="_blank"
-                rel="noopener noreferrer"
+              <div 
                 className={cn(
-                  "text-sm flex items-center gap-3 group",
+                  "text-sm flex items-center gap-3",
                   isDark 
-                    ? "text-cyan-100/60 hover:text-cyan-400" 
-                    : "text-zinc-600 hover:text-indigo-600"
+                    ? "text-cyan-100/60" 
+                    : "text-zinc-600"
                 )}
               >
                 <div className={cn(
                   "w-8 h-8 rounded flex items-center justify-center shrink-0",
                   isDark 
-                    ? "bg-cyan-500/10 text-cyan-400 group-hover:bg-cyan-500/20" 
-                    : "bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100"
+                    ? "bg-cyan-500/10 text-cyan-400" 
+                    : "bg-indigo-50 text-indigo-600"
                 )}>
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -205,7 +203,7 @@ export const Footer: FC = () => {
                   </svg>
                 </div>
                 {t('contact.info.location.value')}
-              </a>
+              </div>
             </div>
           </div>
         </div>
