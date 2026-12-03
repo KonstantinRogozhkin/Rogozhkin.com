@@ -48,16 +48,6 @@ export const Footer: FC = () => {
         ? "bg-[#0B1120]/50 border-t border-cyan-500/10" 
         : "bg-gradient-to-b from-white via-indigo-50/20 to-white/80 border-t border-slate-200/50 backdrop-blur-sm"
     )}>
-      {/* Decorative Elements */}
-      <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className={cn(
-          "absolute inset-0",
-          isDark 
-            ? "opacity-5 bg-[url('/grid.svg')]" 
-            : "opacity-[0.15] bg-[url('/grid-light.svg')] mix-blend-soft-light"
-        )} />
-      </div>
-
       {/* Background Effects */}
       <div className="absolute inset-0 pointer-events-none -z-10">
         {isDark ? (

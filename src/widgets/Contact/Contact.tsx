@@ -12,14 +12,6 @@ export const Contact: FC = () => {
 
   return (
     <Section id="contact" className="relative overflow-hidden">
-      {/* Cyberpunk Grid Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className={cn(
-          "absolute inset-0 opacity-5",
-          isDark ? "bg-[url('/grid.svg')]" : "bg-[url('/grid-light.svg')]"
-        )} />
-      </div>
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

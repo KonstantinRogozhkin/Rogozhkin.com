@@ -1,6 +1,7 @@
 import { Section } from '@/shared/ui/Section/Section';
 import { useTheme } from '@/entities/theme';
 import { useLocale } from '@/entities/locale';
+import { AsciiScrambleText } from '@/features/ascii-background';
 import { cn } from '@/shared/lib/utils';
 
 export const Hero = () => {
@@ -12,12 +13,19 @@ export const Hero = () => {
   return (
     <Section id="hero" className="relative overflow-hidden" containerClassName="relative z-10">
       <div className="grid lg:grid-cols-[1.5fr_1fr] gap-10 lg:gap-20 items-center">
-        <div>
+        <div
+          className={cn(
+            'relative rounded-3xl',
+            isDark
+              ? 'before:pointer-events-none before:absolute before:-inset-6 before:-z-10 before:rounded-3xl before:bg-[radial-gradient(ellipse_at_35%_45%,rgba(9,13,21,0.88)_0%,rgba(9,13,21,0.56)_58%,transparent_88%)]'
+              : 'before:pointer-events-none before:absolute before:-inset-6 before:-z-10 before:rounded-3xl before:bg-[radial-gradient(ellipse_at_35%_45%,rgba(244,246,250,0.88)_0%,rgba(244,246,250,0.55)_58%,transparent_88%)]',
+          )}
+        >
           <p className={cn('font-mono text-sm mb-5', isDark ? 'text-cyan-300' : 'text-indigo-700')}>
             {t('hero.name')} / {t('hero.title')}
           </p>
           <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight max-w-3xl">
-            {t('hero.headline')}
+            <AsciiScrambleText text={t('hero.headline')} />
           </h1>
           <p className={cn('text-lg leading-relaxed max-w-2xl mt-6', isDark ? 'text-slate-300' : 'text-slate-600')}>
             {t('hero.description.experience')}

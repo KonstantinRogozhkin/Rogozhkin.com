@@ -29,14 +29,6 @@ export const Experience: FC = () => {
           : "before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_50%_50%,rgba(79,70,229,0.1),transparent_70%)]"
       )}
     >
-      {/* Cyberpunk Grid Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className={cn(
-          "absolute inset-0 opacity-5",
-          isDark ? "bg-[url('/grid.svg')]" : "bg-[url('/grid-light.svg')]"
-        )} />
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

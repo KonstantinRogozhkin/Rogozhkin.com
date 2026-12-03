@@ -54,4 +54,36 @@ body {
   50% {
     opacity: 0.6;
   }
-} 
+}
+
+.ascii-scramble-char {
+  position: relative;
+  display: inline-block;
+}
+
+.ascii-scramble-char[data-state='off'] {
+  visibility: hidden;
+}
+
+.ascii-scramble-char[data-state='glitch'] {
+  color: transparent;
+}
+
+.ascii-scramble-char[data-state='glitch']::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  font-weight: 500;
+  color: #22d3ee;
+  pointer-events: none;
+}
+
+html:not(.dark) .ascii-scramble-char[data-state='glitch']::after {
+  color: #4f46e5;
+}
+
