@@ -10,6 +10,7 @@ export const MobileMenu: FC = () => {
     { href: '/#highlights', label: t('menu.results') },
     { href: '/#services', label: t('menu.services') },
     { href: '/#portfolio', label: t('menu.portfolio') },
+    { href: '/#articles', label: t('menu.articles') },
     { href: '/#resume', label: t('menu.resume') },
     { href: '/#contact', label: t('menu.contact') },
   ];
@@ -20,7 +21,7 @@ export const MobileMenu: FC = () => {
         onClick={toggle}
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
-        className="md:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors"
+        className="xl:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors"
         aria-label={t(isOpen ? 'menu.toggle.close' : 'menu.toggle.open')}
       >
         <span className="sr-only">{t(isOpen ? 'menu.toggle.close' : 'menu.toggle.open')}</span>
@@ -38,13 +39,13 @@ export const MobileMenu: FC = () => {
       <div
         hidden={!isOpen}
         className={`
-          fixed inset-0 z-50 md:hidden
+          fixed inset-x-0 top-0 h-dvh z-50 xl:hidden
           ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}
         `}
       >
         <div
           className={`
-            fixed inset-0 bg-default/90 backdrop-blur-md
+            absolute inset-0 bg-slate-950/60 backdrop-blur-md
             transition-opacity duration-300 ease-in-out
             ${isOpen ? 'opacity-100' : 'opacity-0'}
           `}
@@ -55,8 +56,8 @@ export const MobileMenu: FC = () => {
         <nav
           id="mobile-navigation"
           className={`
-            fixed right-0 top-0 bottom-0 w-3/4 max-w-sm
-            bg-card/95 backdrop-blur-sm
+            absolute right-0 top-0 bottom-0 w-3/4 max-w-sm overflow-y-auto
+            bg-white dark:bg-slate-900
             border-l border-card/20 shadow-xl
             transform transition-transform duration-300 ease-in-out
             ${isOpen ? 'translate-x-0' : 'translate-x-full'}

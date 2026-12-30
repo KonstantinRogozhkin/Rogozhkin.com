@@ -7,7 +7,7 @@ import { cn } from '@/shared/lib/utils';
 import { useTheme } from '@/entities/theme';
 import { useLocale } from '@/entities/locale';
 import { Container } from '@/shared/ui/layouts';
-import { RiHome4Line, RiCustomerService2Line, RiBriefcase2Line, RiProfileLine, RiMailLine } from 'react-icons/ri';
+import { RiHome4Line, RiCustomerService2Line, RiBriefcase2Line, RiProfileLine, RiMailLine, RiArticleLine } from 'react-icons/ri';
 
 interface DesktopHeaderProps {
   isScrolled: boolean;
@@ -22,6 +22,7 @@ export const DesktopHeader: FC<DesktopHeaderProps> = ({ isScrolled }) => {
     { href: '/#highlights', label: 'menu.results', icon: RiHome4Line },
     { href: '/#services', label: 'menu.services', icon: RiCustomerService2Line },
     { href: '/#portfolio', label: 'menu.portfolio', icon: RiBriefcase2Line },
+    { href: '/#articles', label: 'menu.articles', icon: RiArticleLine },
     { href: '/#resume', label: 'menu.resume', icon: RiProfileLine },
     { href: '/#contact', label: 'menu.contact', icon: RiMailLine },
   ];
@@ -55,7 +56,7 @@ export const DesktopHeader: FC<DesktopHeaderProps> = ({ isScrolled }) => {
           </a>
           
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden xl:flex items-center space-x-6">
             <AnimatePresence>
               {navItems.map((item) => (
                 <motion.a
@@ -87,7 +88,7 @@ export const DesktopHeader: FC<DesktopHeaderProps> = ({ isScrolled }) => {
 
           {/* Actions */}
           <div className="flex items-center gap-4">
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <LocaleSwitcher />
             </div>
             <ThemeToggle />
