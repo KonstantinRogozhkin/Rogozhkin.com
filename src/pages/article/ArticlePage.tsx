@@ -1,11 +1,14 @@
+import { Fragment } from 'react';
 import {
   Article,
   Locale,
+  articleImage,
   articlePath,
   articles,
   dateLabel,
   published,
 } from '../../entities/article';
+import { Blocks, Inline } from './Blocks';
 import { research } from './research';
 
 const site = 'https://rogozhkin.com';
@@ -24,10 +27,46 @@ export function ArticlePage({ article, lang, stylesheet }: Props) {
   const ru = lang === 'ru';
   const other = ru ? 'en' : 'ru';
   const { title, summary, topic } = article[lang];
-  const { before, after, alt, heading } = research[article.slug][lang];
+  const { credits, sources } = research[article.slug];
+  const { body, alt, method } = research[article.slug][lang];
   const url = site + articlePath(article, lang);
-  const image = site + article.image;
+  const chart = articleImage(article, lang, 'chart');
+  const cover = articleImage(article, lang, 'cover');
   const chartLabel = ru ? 'Открыть график в полном размере' : 'View full-size chart';
+
+  const figure = (
+    <figure className='py-4'>
+      <a
+        className='block cursor-zoom-in rounded-xl bg-white p-1 sm:p-4'
+        href={chart.src}
+        target='_blank'
+        rel='noreferrer'
+      >
+        <img className='w-full' {...chart} alt={alt} />
+      </a>
+      <figcaption className='mt-3 flex flex-wrap justify-between gap-2 text-sm'>
+        <span>
+          {ru ? 'Данные' : 'Source'}:{' '}
+          {credits.map((name, i) => (
+            <Fragment key={name}>
+              {i > 0 && ', '}
+              {name === 'CryptoQuant' ? (
+                <a className={link} href='https://www.cryptoquant.com/'>
+                  {name}
+                </a>
+              ) : (
+                name
+              )}
+            </Fragment>
+          ))}{' '}
+          · {author}
+        </span>
+        <a className={link} target='_blank' rel='noreferrer' href={chart.src}>
+          {chartLabel} ↗
+        </a>
+      </figcaption>
+    </figure>
+  );
 
   return (
     <html lang={lang}>
@@ -47,7 +86,7 @@ export function ArticlePage({ article, lang, stylesheet }: Props) {
         <meta property='og:title' content={title} />
         <meta property='og:description' content={summary} />
         <meta property='og:url' content={url} />
-        <meta property='og:image' content={image} />
+        <meta property='og:image' content={site + cover.src} />
         <meta property='og:image:alt' content={alt} />
         <meta property='article:published_time' content={published} />
         <meta name='twitter:card' content='summary_large_image' />
@@ -91,48 +130,7 @@ export function ArticlePage({ article, lang, stylesheet }: Props) {
               </div>
             </header>
             <div className={column + ' space-y-6 text-[17px] leading-[1.75] sm:text-[19px]'}>
-              {before.map((text, i) => (
-                <p
-                  key={text}
-                  className={i === 0 ? 'text-xl font-medium sm:text-2xl sm:leading-snug' : ''}
-                >
-                  {text}
-                </p>
-              ))}
-            </div>
-            <figure className='my-10'>
-              <a
-                className='block cursor-zoom-in rounded-xl bg-white p-1 sm:p-4'
-                href={article.image}
-                target='_blank'
-                rel='noreferrer'
-              >
-                <img
-                  className='w-full'
-                  src={article.image}
-                  width={article.width}
-                  height={article.height}
-                  alt={alt}
-                />
-              </a>
-              <figcaption className='mt-3 flex flex-wrap justify-between gap-2 text-sm'>
-                <span>
-                  {ru ? 'Данные' : 'Source'}:{' '}
-                  <a className={link} href='https://www.cryptoquant.com/'>
-                    CryptoQuant
-                  </a>{' '}
-                  · {author}
-                </span>
-                <a className={link} target='_blank' rel='noreferrer' href={article.image}>
-                  {chartLabel} ↗
-                </a>
-              </figcaption>
-            </figure>
-            <div className={column + ' space-y-6 text-[17px] leading-[1.75] sm:text-[19px]'}>
-              <h2 className='text-2xl font-semibold sm:text-3xl'>{heading}</h2>
-              {after.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
+              <Blocks blocks={body} figure={figure} link={link} />
             </div>
             <footer
               className={
@@ -144,18 +142,16 @@ export function ArticlePage({ article, lang, stylesheet }: Props) {
                 {ru ? 'Источники и ограничения' : 'Sources and limitations'}
               </h2>
               <ul className='flex flex-wrap gap-x-5 gap-y-1'>
-                {research[article.slug].sources.map(([label, path]) => (
+                {sources.map(([label, path]) => (
                   <li key={path}>
-                    <a className={link} href={'https://docs.cryptoquant.com/' + path}>
+                    <a className={link} href={new URL(path, 'https://docs.cryptoquant.com/').href}>
                       {label} ↗
                     </a>
                   </li>
                 ))}
               </ul>
               <p>
-                {ru
-                  ? 'Расчёты и график автора по данным CryptoQuant за 1–29 декабря 2026 года (UTC). Данные получены 30 декабря 2026 года и могут пересматриваться. Короткая выборка не позволяет судить об устойчивости результата на новых данных.'
-                  : 'Author calculations and chart based on CryptoQuant data for 1–29 December 2026 (UTC), downloaded on 30 December 2026. Data may be revised. This short sample cannot establish out-of-sample performance.'}
+                <Inline text={method} link={link} />
               </p>
               <p>
                 {ru

@@ -81,3 +81,12 @@ yarn generate:xai-cover
 # или
 node scripts/dev/generate-xai-cover-letter-pdf.js
 ```
+
+## dev/generate-article-charts.py
+
+Рисует графики статей о BTC `public/articles/*.png` (EN и RU) и печатает все цифры из текстов. Статью о фандинге считает `public/articles/btc-funding/reproduce.py` по `daily.csv`: оба файла открыты читателям, запуск с `--fetch` заново собирает CSV из публичных API примерно за 3 минуты. Свечи и цены для двух других статей берутся из публичных API и хранятся в `node_modules/.cache/article-charts`. Результаты по ликвидациям, OI и CVD требуют ключа CryptoQuant, поэтому заданы в скрипте константами.
+
+**Запуск:**
+```bash
+yarn generate:articles
+```

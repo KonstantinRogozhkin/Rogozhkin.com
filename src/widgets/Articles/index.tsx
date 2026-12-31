@@ -1,5 +1,5 @@
 import { useLocale } from '@/entities/locale';
-import { articlePath, articles, dateLabel, published } from '@/entities/article';
+import { articleImage, articlePath, articles, dateLabel, published } from '@/entities/article';
 import { Section } from '@/shared/ui/layouts';
 
 export function Articles() {
@@ -17,10 +17,8 @@ export function Articles() {
             className='group grid items-center gap-5 p-5 focus-visible:outline-offset-4 sm:grid-cols-[30%_1fr] sm:gap-8 sm:p-8'
           >
             <img
-              src={article.image}
+              {...articleImage(article, lang, 'cover')}
               alt=''
-              width={article.width}
-              height={article.height}
               loading='lazy'
               className='w-full rounded-xl bg-white p-2'
             />

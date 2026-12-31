@@ -1,37 +1,71 @@
+import type { Block } from './Blocks';
+
 export const originals = {
   '01_funding': {
-    before: [
-      'Positive perpetual funding tells us that longs pay shorts, but it does not guarantee that the same positioning regime exists across venues.',
-      'I compared completed daily BTC perpetual funding observations on Hyperliquid (main DEX, BTC) and Binance (BTC/USDT linear swap) from 1 to 29 December 2026, UTC, using CryptoQuant. All 29 Hyperliquid daily rows contained 24 hourly settlements. Both series had 29 unique, consecutive dates.',
-      'Hyperliquid funding was positive on 29/29 days, while Binance funding was positive on 25/29. The venues disagreed on four days (7, 9, 11 and 21 December). In all four cases, their funding signs agreed again the following day. However, the unconditional next-day agreement rate was already 24/28 (85.7%), and even after agreement the next-day rate was 20/24 (83.3%). Four observations are not enough to establish a reversal effect.',
-      'The same-day Spearman rank correlation of the two reported funding measures was only 0.198. This is a descriptive association, not a forecast.',
-    ],
-    after: [
-      "The key methodological point: Hyperliquid's daily measure explicitly sums settled hourly rates; the generic Binance endpoint does not establish an equivalent daily settlement sum. I compare signs and ranks, not raw rate spreads, and do not convert the result into annualized carry or strategy P&L.",
-      'A cross-exchange funding regime should preserve venue identity, contract type and settlement conventions. A larger independently held-out sample is needed before interpreting disagreement as a predictive signal.',
+    body: [
+      'On 8 December, BTC funding on Hyperliquid was positive in all 24 hours. The premium, the gap between the contract and its spot reference, was negative in every one of those hours. How could longs be paying shorts all day?',
+      'Part of the answer lies in the interest component of funding. Even on a single exchange, the sign of the rate can tell you surprisingly little about the sign of the premium. Comparing two exchanges adds a second question. Which settlements went into each daily number?',
+      { heading: 'Why longs paid shorts at a negative premium' },
+      '[Hyperliquid’s funding formula](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding) sets the interest component at 0.01% per eight hours. Every hour, the exchange recalculates an eight-hour rate and settles one eighth of it. The adjustment to the average premium is capped at five basis points in either direction. One basis point (bp) equals 0.01%.',
+      'Suppose the hourly average premium is −3 bp. The gap to the +1 bp interest rate is four basis points, within the cap. Longs therefore pay ⅛ bp, or 0.00125%, for that hour. Any average premium between −4 and +6 bp produces that same payment rate.',
+      'This was the usual state of the market in 2026. From 1 January to 29 December, funding was positive in 7,001 of 8,712 hours, and in **92% of those positive hours** the premium was negative. The rate sat exactly on the interest component in 48% of all hours and rose above it in only 0.7%. A positive sign alone cannot establish a tilt toward buyers.',
+      { heading: 'What changed on 8 and 9 December' },
+      'For each UTC date, I summed all rates stamped from midnight inclusive to the following midnight exclusive. That gave me 24 hourly settlements for the Hyperliquid BTC perpetual. Binance’s linear BTCUSDT perpetual settled three times a day throughout the sample, at 00:00, 08:00 and 16:00 UTC.',
+      {
+        table: [
+          ['Binance settlement, UTC', '8 Dec', '9 Dec'],
+          ['00:00', '−0.0416', '+0.0011'],
+          ['08:00', '+0.2549', '+0.4341'],
+          ['16:00', '−0.4200', '−0.1243'],
+          ['**Daily sum, bp**', '**−0.2067**', '**+0.3109**'],
+          ['Following midnight', '+0.0011', '−0.0390'],
+        ],
+      },
+      'Using only the following midnight reverses the sign on both dates. That convention reproduces the four mismatches in the first version of this article: 7, 9, 11 and 21 December. I had compared [Hyperliquid’s daily sum](https://docs.cryptoquant.com/v2/dex/hyperliquid/funding-rate) with [CryptoQuant’s daily Binance field](https://docs.cryptoquant.com/v2/market/exchange-swap-funding-rate) without establishing that the two aggregations matched. Matching dates alone cannot establish how the provider constructs its field.',
+      'With full daily sums, the signs differed on **7 and 8 December**. The first mismatch continued the next day. The second resolved. Spearman’s rank correlation over the 29 days was 0.332. The earlier four-for-four result and correlation of 0.198 do not apply to daily sums.',
+      { heading: 'How often mismatches repeated in 2026' },
+      'Over the 363 days from 1 January to 29 December 2026, I counted 70 days with opposite signs. Hyperliquid had the positive rate on 42 of those days and Binance on 28. The signs matched on the other 293 days. Neither venue had a zero daily sum.',
+      { figure: true },
+      'After a mismatch, the signs differed again the next day in **33 of 70 cases (47.1%)**. After a match, a new mismatch occurred in **37 of 292 cases (12.7%)**. The final day has no successor in the sample, which accounts for the denominator of 292 despite 293 days of agreement.',
+      'The gap was 34.5 percentage points. Resampling in weekly blocks gave an approximate 95% interval of 20.2 to 47.2 points. Even so, the more common outcome after a mismatch was a return to agreement, in 37 of 70 cases.',
+      'A repeat also tells us less about direction than it might seem. In seven of the 33 repeats, both venues switched signs. The exchange with positive funding one day had negative funding the next.',
+      { heading: 'How much does the calendar explain?' },
+      'Of the 70 mismatches, 57 occurred from February through June. To see how many repeats that monthly concentration could generate on its own, I shuffled days within each month 20,000 times, preserving each month’s mismatch count. The middle 95% of shuffles produced 17 to 28 repeats. The actual sequence contained 33.',
+      'That result depends on where the day ends. I moved the boundary on both venues, assigning each midnight settlement to the day just ended. The number of mismatch days rose from 70 to 78. The repeat rate fell to 31 of 78 (39.7%), while the rate of new mismatches rose to 47 of 284 (16.5%). Shuffles of these days gave 19 to 31 repeats, so the observed 31 sits at the edge of what the monthly mix produces.',
+      'Within February to June, this second cutoff leaves almost no gap: 42% after a mismatch and 39% after a match. On 2026 data alone, the evidence for clustering from one day to the next holds under one cutoff and is borderline under the other.',
+      { heading: 'What does an earlier period show?' },
+      'I repeated the test on the preceding 937 days, from 9 June 2023 to 31 December 2025. They do not overlap with the main sample, and 934 of them are complete. The signs differed again in 64 of 122 cases (52.5%) after a mismatch, against 59 of 808 (7.3%) after a match. Monthly shuffles gave 34 to 48 repeats. With the shifted cutoff there were 60 repeats, against 31 to 45 in shuffles.',
+      'Shuffling days only within 14-day blocks allows for shorter regimes. The earlier period still had more repeats than the middle 95% of shuffles under both cutoffs. In 2026 that was true only for the main cutoff.',
+      '**What I take from the comparison.** Positive funding identifies who pays. To assess how far the contract trades from its reference, I also need the premium. For comparisons across exchanges, I need an explicit settlement cutoff. Mismatches between the two venues do come in clusters, but one year was not enough to show it under both cutoffs, and the size of the effect depends on the boundary.',
     ],
   },
   '02_liquidations': {
-    before: [
+    body: [
       'The liquidation print is often treated as forward-looking, yet a large liquidation day may simply identify a volatility regime already visible in price. I tested this distinction with a small December BTC sample.',
       "Using CryptoQuant's Hyperliquid BTC price, open interest and liquidation series (1–29 December 2026, UTC), I measured daily percentage change in BTC-denominated open interest, liquidation pressure (100 × total long and short liquidations in USD divided by the observed OI in USD for hour 23 UTC), and long-short liquidation imbalance (long minus short liquidation USD divided by total). Daily price range is 100 × ln(high/low). The baseline uses the current day's range.",
-      'For the next calendar day, all four measures were aligned on the same 27 dates. Current range had a Spearman correlation of 0.460 with next-day range. Liquidation pressure was 0.405, liquidation imbalance 0.333 and OI change just 0.043. Median next-day range was 5.66% following rising OI (14 observations) and 4.40% following falling OI (13 observations), but the continuous OI-change association was close to zero.',
-    ],
-    after: [
-      'The result is sensitive to the early-month volatility cluster: excluding feature dates before 6 December reduced the liquidation-pressure correlation to 0.254 (23 observations) and the range baseline to 0.368. At a two-day horizon (26 observations), correlations were 0.279 for liquidation pressure and 0.162 for prior range. Removing the early cluster reduced those to 0.126 and −0.009 (22 observations).',
-      'Liquidations and OI are useful diagnostics of leverage and stress. This sample does not show that liquidation pressure improves on the simple volatility baseline the next day. The weaker and horizon-sensitive evidence argues for a larger test, not an asserted predictive edge.',
-      'These are retrospective correlations, with no execution or performance estimate. The OI snapshot was observed in hour 23 UTC, not necessarily exactly at the close; daily liquidation aggregation and publication may lag. A prospective study should use recorded point-in-time availability and evaluate incremental forecasting error on unseen dates.',
+      'For the next calendar day, all four measures were aligned on the same 27 dates. Current range had a Spearman correlation of 0.460 with next-day range (approximate 95% interval 0.09 to 0.72). Liquidation pressure was 0.405 (0.02 to 0.69), liquidation imbalance 0.333 and OI change just 0.043. The first two intervals overlap almost completely, so this sample cannot rank liquidation pressure against the baseline.',
+      'Median next-day range was 5.66% following rising OI (14 observations) and 4.40% following falling OI (13 observations). That gap is not informative: splitting the same dates at random produces one at least as large about 57% of the time.',
+      { figure: true },
+      { heading: 'How much do the first few days matter?' },
+      'The result is sensitive to the early-month volatility cluster: excluding feature dates before 6 December reduced the liquidation-pressure correlation to 0.254 (23 observations) and the range baseline to 0.368. For the second day ahead (26 observations) the order reversed, with 0.279 for liquidation pressure and 0.162 for prior range. Removing the early cluster reduced those to 0.126 and −0.009 (22 observations). The approximate 95% interval includes zero for all six of these values.',
+      'A longer history shows how little one month can settle. On 1,300 daily Hyperliquid candles since 9 June 2023, the range baseline alone had a correlation of 0.36 with the next day and 0.17 with the second day. Within rolling 27-day windows, the next-day figure ran from −0.14 to 0.47 between the 5th and 95th percentiles.',
+      'Liquidations and OI are useful diagnostics of leverage and stress. This sample neither shows that liquidation pressure improves on the simple volatility baseline nor rules it out. Comparing two separate correlations does not measure added value. That requires a forecast from range alone against a forecast from range and liquidations together, scored on unseen dates.',
+      'These are retrospective correlations, with no execution or performance estimate. The OI snapshot was observed in hour 23 UTC, after most of the day’s liquidations had already closed positions, which can inflate the pressure ratio on heavy days. OI from the start of the day would be a cleaner denominator. Daily liquidation aggregation and publication may also lag, so a prospective study should record when each value became available.',
     ],
   },
   '03_cvd': {
-    before: [
+    body: [
       'A popular hypothesis is that stronger spot selling coupled with positive perpetual funding identifies a crowded long regime. I asked a simple question first: does the “divergence” actually distinguish different days?',
       'In CryptoQuant’s BTC spot Taker CVD and Hyperliquid funding data, every one of the 29 completed days from 1 to 29 December 2026 UTC had a negative spot CVD Z-score and positive Hyperliquid funding. The binary divergence flag therefore had no variation. It cannot distinguish higher-risk days in this window, regardless of subsequent price performance.',
+      'The construction of both inputs makes this unsurprising. The Z-score tracks a 90-day cumulative volume delta against its own trailing one-year history, so it changes slowly. A negative value means the measure is below its norm, not that sellers dominated. Hyperliquid funding includes a fixed interest component of 0.01% per 8 hours, and in December the hourly rate never rose above it. Positive funding was the default state, not evidence of crowded longs.',
       'As an exploratory sensitivity (not a pre-specified trading rule), I compared days when the CVD Z-score improved versus weakened. On a common sample of 27 adjacent next-day observations, the median Binance BTC/USDT spot log open-to-close return (100 × ln(close/open)) was +0.96% after CVD improvement (8 dates) versus −0.52% after deterioration (19 dates). The unconditional median on the same dates was −0.21%; positive returns occurred on 4/8 versus 7/19 dates.',
-    ],
-    after: [
-      "But CryptoQuant's daily CVD indicator is normally recomputed around 01:10 UTC the following day. The next-day open occurs before that publication, so this association is not an executable strategy. Using the second calendar day instead (a conservative publication buffer, not verified historical vintage), the corresponding medians were −0.06% (8 dates), −0.33% (18 dates), and −0.17% overall on 26 observations. Spearman correlation of CVD change with return dropped from 0.265 to −0.068. The separation is much weaker.",
-      'Before interpreting a cross-market indicator as alpha, verify that it varies and that its input is available before the evaluated outcome. Here the binary divergence is constant and the exploratory directional association is timing-sensitive. More history, archived publication timestamps, and a frozen out-of-sample test are needed.',
+      'The +0.96% figure is fragile. With eight dates it is the midpoint between −0.21% and +2.13%, and no day in the group fell between those two values. Splitting the same 27 returns at random into groups of 8 and 19 produces a gap at least this large about 27% of the time.',
+      { figure: true },
+      { heading: 'When was the indicator available?' },
+      "CryptoQuant's daily CVD indicator is normally recomputed around 01:10 UTC the following day. The next-day open occurs before that publication, so the association above is not an executable strategy. Using the second calendar day instead (a conservative publication buffer, not verified historical vintage), the corresponding medians were −0.06% (8 dates), −0.33% (18 dates), and −0.17% overall on 26 observations. Spearman correlation of CVD change with return moved from 0.265 to −0.068. With samples this small, neither value is distinguishable from zero.",
+      'The weaker second-day result does not prove that publication timing was the cause. The shift removes the look-ahead, but it also moves the outcome a full day further from the signal. A cleaner test would keep the next day and measure the return from 02:00 UTC, using hourly prices.',
+      'The signal itself also needs care. The Z-score can rise because a heavy selling day drops out of the 90-day window, without any new buying.',
+      'Before interpreting a cross-market indicator as alpha, verify that it varies and that its input is available before the evaluated outcome. Here the binary divergence is constant, and the split by daily CVD changes is indistinguishable from a random one. More history, archived publication timestamps, and a frozen out-of-sample test are needed.',
     ],
   },
-};
+} satisfies Record<string, { body: Block[] }>;
